@@ -37,7 +37,7 @@
       points: [
         ['Disaster recovery', 'Architected end-to-end DR pipelines and led quarterly multi-region failover drills.'],
         ['High availability', 'Engineered active-passive configurations and automated failover for IaaS and PaaS services across Azure regions, holding 99.9%+ uptime.'],
-        ['Platform migration', 'Working on the move from Azure DevOps to GitHub Enterprise, taking pipelines to GitHub Actions workflows.'],
+        ['Platform migration', 'Moved CI/CD from Azure DevOps to GitHub Enterprise, taking pipelines to GitHub Actions workflows.'],
         ['Database reliability', 'Governed MongoDB Atlas with continuous backup clusters and point-in-time recovery.'],
         ['Incident management', 'Led critical production recovery efforts and cut mean time to recovery.'],
         ['Security hardening', 'Enforced least-privilege RBAC and applied Azure Defender recommendations across all production subscriptions.'],
