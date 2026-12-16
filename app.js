@@ -4,41 +4,59 @@
   // ---------- data (single source for the page and the shell) ----------
   const START = new Date(2023, 1, 1); // first role: Feb 2023
 
-  const NAMESPACES = [
-    { ns: 'cloud-infra', title: 'Cloud & Infrastructure', pods: ['azure', 'aks', 'app-service', 'key-vault', 'blob-storage', 'terraform', 'arm-templates'] },
-    { ns: 'containers', title: 'Containers & Orchestration', pods: ['kubernetes', 'docker', 'helm', 'rancher'] },
-    { ns: 'cicd', title: 'CI/CD & GitOps', pods: ['azure-devops', 'azure-pipelines', 'github-actions', 'teamcity'] },
-    { ns: 'observability', title: 'Monitoring & Observability', pods: ['datadog-apm', 'datadog-logs', 'azure-monitor', 'app-insights'] },
-    { ns: 'data', title: 'Databases', pods: ['mongodb-atlas', 'azure-sql', 'mysql'] },
-    { ns: 'security', title: 'Security & Compliance', pods: ['azure-ad-rbac', 'keycloak', 'oauth2-oidc', 'disk-encryption', 'soc2'] },
-    { ns: 'scripting', title: 'Languages & Scripting', pods: ['bash', 'python', 'yaml', 'powershell'] },
+  const AREAS = {
+    iac: { title: 'Infrastructure as code', tags: ['Terraform', 'Terraform Cloud', 'ARM Templates', 'Azure', 'App Service', 'Azure SQL', 'Blob Storage'] },
+    pipelines: { title: 'Pipelines and workflows', tags: ['Azure DevOps', 'Azure Pipelines', 'GitHub Enterprise', 'GitHub Actions', 'TeamCity', 'Helm', 'YAML', 'Bash', 'PowerShell', 'Python'] },
+    runtime: { title: 'Runtime', tags: ['Kubernetes', 'AKS', 'Docker', 'Helm', 'Rancher', 'ACI'] },
+    reliability: { title: 'Reliability and observability', tags: ['Disaster recovery', 'Active-passive failover', 'Datadog APM', 'Datadog Logs', 'Azure Monitor', 'Application Insights', 'MongoDB Atlas PITR', 'Azure SQL', 'MySQL'] },
+    identity: { title: 'Identity and security', tags: ['Azure AD', 'RBAC', 'Keycloak', 'OAuth 2.0 / OIDC', 'Key Vault', 'Disk Encryption', 'Azure Defender', 'SOC2'] },
+  };
+
+  const TF_MODULES = [
+    ['module.network', 'private virtual network and endpoints'],
+    ['module.aks_private', 'private AKS cluster, Azure AD RBAC'],
+    ['module.sql_private', 'private Azure SQL Server'],
+    ['module.key_vault', 'purge protection on'],
+    ['module.rbac', 'least-privilege role assignments'],
+    ['module.dr_region', 'active-passive standby'],
   ];
 
-  const REVISIONS = [
+  const STAGES = [
+    ['build', '.NET · Node.js · Java', 900],
+    ['test', 'unit and integration', 800],
+    ['package', 'Docker image, Helm chart', 700],
+    ['deploy staging', 'helm upgrade', 900],
+    ['deploy prod', 'approval, then rollout', 1000],
+  ];
+
+  const PODS = ['aks', 'kubernetes', 'docker', 'helm', 'rancher', 'aci', 'app-service'];
+
+  const ROLES = [
     {
-      rev: 4, role: 'Senior DevOps Engineer', org: 'Optym', when: 'Jan 2026 – Present', cause: 'promote: senior',
+      role: 'Senior DevOps Engineer', org: 'Optym', when: 'Jan 2026 – Present',
       points: [
         ['Disaster recovery', 'Architected end-to-end DR pipelines and led quarterly multi-region failover drills.'],
         ['High availability', 'Engineered active-passive configurations and automated failover for IaaS and PaaS services across Azure regions, holding 99.9%+ uptime.'],
+        ['Platform migration', 'Working on the move from Azure DevOps to GitHub Enterprise, taking pipelines to GitHub Actions workflows.'],
         ['Database reliability', 'Governed MongoDB Atlas with continuous backup clusters and point-in-time recovery.'],
         ['Incident management', 'Led critical production recovery efforts and cut mean time to recovery.'],
         ['Security hardening', 'Enforced least-privilege RBAC and applied Azure Defender recommendations across all production subscriptions.'],
       ],
     },
     {
-      rev: 3, role: 'DevOps Engineer', org: 'Optym', when: 'Aug 2023 – Jan 2026', cause: 'scale: full-time',
+      role: 'DevOps Engineer', org: 'Optym', when: 'Aug 2023 – Jan 2026',
       points: [
-        ['Kubernetes', 'Administered AKS environments of 40+ nodes and 1,000+ pods across multiple regions.'],
         ['CI/CD', 'Designed delivery pipelines for .NET, Node.js and Java applications with Azure DevOps and Helm charts.'],
+        ['Platform migration', 'Led a zero-downtime migration from TeamCity to Azure DevOps.'],
         ['Infrastructure as code', 'Built a Terraform framework for private AKS clusters with Azure AD RBAC and private SQL Servers.'],
+        ['Kubernetes', 'Administered AKS environments of 40+ nodes and 1,000+ pods across multiple regions.'],
         ['Identity', 'Deployed Keycloak for centralized IAM with OAuth 2.0 and OpenID Connect across all application tenants.'],
         ['Observability', 'Implemented Datadog dashboards for Kubernetes clusters, Azure infrastructure and APM.'],
-        ['Platform migration', 'Led a zero-downtime migration from TeamCity to Azure DevOps.'],
         ['Compliance', 'Applied Azure Disk Encryption and Key Vault purge protection to uphold SOC2.'],
       ],
     },
     {
-      rev: 2, role: 'Software Engineer Intern', org: 'Optym', when: 'Feb 2023 – Aug 2023', cause: 'init: devops',
+      role: 'Software Engineer Intern', org: 'Optym', when: 'Feb 2023 – Aug 2023',
       points: [
         ['Security monitoring', 'Built a full-stack SSL certificate monitoring platform with ReactJS and Node.js.'],
         ['Containerization', 'Containerized legacy applications and deployed them to on-premises Rancher clusters via Azure Pipelines.'],
@@ -46,7 +64,7 @@
       ],
     },
     {
-      rev: 1, role: 'Data Analyst Intern', org: 'Inflow Technologies', when: 'Jun 2022 – Aug 2022', cause: 'bootstrap',
+      role: 'Data Analyst Intern', org: 'Inflow Technologies', when: 'Jun 2022 – Aug 2022',
       points: [
         ['Traffic analysis', 'Ran time series analysis on web traffic patterns to surface anomalies.'],
         ['Dashboards', 'Built interactive dashboards in Python and Tableau.'],
@@ -55,9 +73,9 @@
   ];
 
   const CERTS = [
-    { name: 'ckad', issuer: 'Cloud Native Computing Foundation', full: 'Certified Kubernetes Application Developer (CKAD)' },
-    { name: 'az-400', issuer: 'Microsoft', full: 'Azure DevOps Engineer Expert (AZ-400)' },
-    { name: 'terraform-associate', issuer: 'HashiCorp', full: 'HashiCorp Certified: Terraform Associate' },
+    ['Certified Kubernetes Application Developer (CKAD)', 'Cloud Native Computing Foundation'],
+    ['Azure DevOps Engineer Expert (AZ-400)', 'Microsoft'],
+    ['HashiCorp Certified: Terraform Associate', 'HashiCorp'],
   ];
 
   const EVENTS = [
@@ -90,28 +108,104 @@
   };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const T = (ms) => (reduced ? Math.min(ms, 60) : ms);
+  const goTo = (id) => $(id).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
 
-  // ---------- uptime ----------
   const uptime = () => {
     const now = new Date();
-    let m = (now.getFullYear() - START.getFullYear()) * 12 + now.getMonth() - START.getMonth();
+    const m = (now.getFullYear() - START.getFullYear()) * 12 + now.getMonth() - START.getMonth();
     return `${Math.floor(m / 12)}y ${m % 12}mo`;
   };
   $('uptime').textContent = uptime();
 
+  // ---------- tag rows ----------
+  document.querySelectorAll('[data-tags]').forEach((row) => {
+    row.append(el('span', 'tags-l', 'stack'));
+    AREAS[row.dataset.tags].tags.forEach((t) => row.append(el('span', '', t)));
+  });
+
+  // ---------- terraform ----------
+  const tfOut = $('tf-out'), tfBtn = $('tf-btn');
+  const w = Math.max(...TF_MODULES.map((m) => m[0].length)) + 2;
+  const planText = () => 'Terraform will perform the following actions:\n\n'
+    + TF_MODULES.map(([m, d]) => `  + ${pad(m, w)}${d}`).join('\n')
+    + `\n\nPlan: ${TF_MODULES.length} to add, 0 to change, 0 to destroy.`;
+  tfOut.textContent = planText();
+  let tfBusy = false, tfApplied = false;
+
+  const tfApply = () => {
+    if (tfBusy) return false;
+    tfBusy = true;
+    tfBtn.disabled = true;
+    if (tfApplied) {
+      tfOut.textContent = 'No changes. Your infrastructure matches the configuration.\n\nApply complete! Resources: 0 added, 0 changed, 0 destroyed.';
+      setTimeout(() => { tfBusy = false; tfBtn.disabled = false; }, T(600));
+      return true;
+    }
+    tfOut.textContent = '';
+    let t = 0;
+    TF_MODULES.forEach(([m], i) => {
+      setTimeout(() => { tfOut.textContent += `${m}: Creating...\n`; }, T(t));
+      t += 350;
+      const secs = 2 + i * 3;
+      setTimeout(() => { tfOut.textContent += `${m}: Creation complete after ${secs}s\n`; tfOut.scrollTop = tfOut.scrollHeight; }, T(t));
+      t += 250;
+    });
+    setTimeout(() => {
+      tfOut.textContent += `\nApply complete! Resources: ${TF_MODULES.length} added, 0 changed, 0 destroyed.`;
+      tfOut.scrollTop = tfOut.scrollHeight;
+      tfApplied = true; tfBusy = false; tfBtn.disabled = false;
+      tfBtn.textContent = 'terraform apply (again)';
+    }, T(t + 200));
+    return true;
+  };
+  tfBtn.addEventListener('click', tfApply);
+
+  // ---------- pipeline ----------
+  const pipeBtn = $('pipe-btn'), pipeStatus = $('pipe-status');
+  let runNo = 0, pipeBusy = false;
+  const stageEls = STAGES.map(([name, sub]) => {
+    const li = el('li', 'stage-box');
+    li.dataset.s = 'idle';
+    li.append(el('b', '', name), el('span', '', sub));
+    $('stages').append(li);
+    return li;
+  });
+
+  const runPipeline = () => {
+    if (pipeBusy) return false;
+    pipeBusy = true;
+    pipeBtn.disabled = true;
+    runNo++;
+    stageEls.forEach((s) => { s.dataset.s = 'idle'; });
+    pipeStatus.textContent = `run #${runNo} in progress`;
+    let t = 0;
+    STAGES.forEach(([, , ms], i) => {
+      setTimeout(() => { stageEls[i].dataset.s = 'running'; }, T(t));
+      t += ms;
+      setTimeout(() => { stageEls[i].dataset.s = 'done'; }, T(t));
+    });
+    setTimeout(() => {
+      pipeStatus.textContent = `run #${runNo} succeeded`;
+      pipeBusy = false; pipeBtn.disabled = false;
+      pipeBtn.textContent = 'Run again';
+    }, T(t + 100));
+    return true;
+  };
+  pipeBtn.addEventListener('click', runPipeline);
+
   // ---------- pods ----------
-  const pods = []; // {ns, name, id, restarts, node}
+  const pods = [];
   let kills = 0;
 
   const renderPod = (p) => {
     const b = el('button', 'pod');
     b.type = 'button';
     b.dataset.s = 'Running';
+    b.dataset.pod = p.name;
     b.append(document.createTextNode(p.name), el('small', '', '-' + p.id));
-    b.title = `kubectl delete pod ${p.name}-${p.id} -n ${p.ns}`;
+    b.title = `kubectl delete pod ${p.name}-${p.id}`;
     b.setAttribute('aria-label', `${p.name}, running. Delete pod`);
     b.addEventListener('click', () => killPod(p));
-    p.node = b;
     return b;
   };
 
@@ -120,42 +214,32 @@
     p.busy = true;
     kills++;
     $('kills').textContent = kills;
-    p.node.dataset.s = 'Terminating';
+    const old = document.querySelector(`[data-pod="${p.name}"]`);
+    old.dataset.s = 'Terminating';
     setTimeout(() => {
       p.id = suffix();
       p.restarts++;
       const fresh = renderPod(p);
       fresh.dataset.s = 'ContainerCreating';
-      document.querySelector(`[data-pod="${p.ns}/${p.name}"]`).replaceWith(fresh);
-      fresh.dataset.pod = `${p.ns}/${p.name}`;
+      old.replaceWith(fresh);
       setTimeout(() => { fresh.dataset.s = 'Running'; p.busy = false; }, T(900));
     }, T(700));
     return true;
   };
 
-  const grid = $('ns-grid');
-  NAMESPACES.forEach((n) => {
-    const card = el('div', 'ns');
-    card.append(el('h3', '', n.title), el('p', 'ns-name', 'namespace/' + n.ns));
-    const wrap = el('div', 'pods');
-    n.pods.forEach((name) => {
-      const p = { ns: n.ns, name, id: suffix(), restarts: 0 };
-      pods.push(p);
-      const b = renderPod(p);
-      b.dataset.pod = `${p.ns}/${p.name}`;
-      wrap.append(b);
-    });
-    card.append(wrap);
-    grid.append(card);
+  PODS.forEach((name) => {
+    const p = { name, id: suffix(), restarts: 0 };
+    pods.push(p);
+    $('pods').append(renderPod(p));
   });
   $('pod-count').textContent = pods.length;
 
-  // ---------- rollout history ----------
-  REVISIONS.forEach((r, i) => {
+  // ---------- career, certs, highlights ----------
+  ROLES.forEach((r, i) => {
     const li = el('li', 'rev' + (i === 0 ? ' current' : ''));
     const meta = el('div', 'rev-meta');
-    meta.append(el('span', '', 'REVISION ' + r.rev), el('span', '', r.when));
-    if (i === 0) meta.append(el('span', 'live', '● live'));
+    meta.append(el('span', '', r.when));
+    if (i === 0) meta.append(el('span', 'live', '● HEAD'));
     const h = el('h3', '', r.role + ' ');
     h.append(el('span', '', '· ' + r.org));
     const ul = el('ul');
@@ -167,13 +251,9 @@
     li.append(meta, h, ul);
     $('revs').append(li);
   });
-
-  // ---------- certificates + events ----------
-  CERTS.forEach((c) => {
+  CERTS.forEach(([name, issuer]) => {
     const tr = el('tr');
-    const ready = el('td');
-    ready.append(el('span', 'true', 'True'));
-    tr.append(el('td', 'mono', c.name), ready, el('td', '', c.issuer), el('td', '', c.full));
+    tr.append(el('td', '', name), el('td', '', issuer));
     $('cert-rows').append(tr);
   });
   EVENTS.forEach(([when, reason, msg]) => {
@@ -201,7 +281,7 @@
       const t = ((performance.now() - t0) / 1000).toFixed(1).padStart(4);
       drLog.textContent += `${t}s  ${s}\n`;
     };
-    const steps = [
+    [
       [0, () => { from.dataset.state = 'down'; traffic.dataset.to = 'none'; log(`outage injected in ${names[0]}`); }],
       [600, () => log('health probes failing (3/3)')],
       [1200, () => { to.dataset.state = 'promoting'; log(`promoting database in ${names[1]}`); }],
@@ -221,8 +301,7 @@
         drBtn.textContent = failedOver ? 'Fail back to primary' : 'Simulate region outage';
         drBtn.disabled = false;
       }],
-    ];
-    steps.forEach(([ms, fn]) => setTimeout(fn, T(ms)));
+    ].forEach(([ms, fn]) => setTimeout(fn, T(ms)));
   };
   drBtn.addEventListener('click', runDrill);
 
@@ -238,97 +317,92 @@
 
   const HELP = [
     'Available commands:',
-    '  kubectl get pods [-n <namespace>]     skills',
-    '  kubectl get ns                        skill groups',
-    '  kubectl get certificates              certifications',
-    '  kubectl get events                    achievements and education',
-    '  kubectl rollout history deploy/career roles',
-    '  kubectl describe engineer sagar       summary',
-    '  kubectl delete pod <name>             try it',
-    '  ./failover.sh                         run the failover drill',
-    '  contact · whoami · clear · help',
+    '  skills [area]                 iac, pipelines, runtime, reliability, identity',
+    '  terraform plan | apply        infrastructure as code',
+    '  gh workflow run deploy.yml    run the pipeline',
+    '  kubectl get pods              the runtime',
+    '  kubectl delete pod <name>     try it',
+    '  ./failover.sh                 run the failover drill',
+    '  az role assignment list       identity and security',
+    '  git log                       career',
+    '  certs · contact · whoami · clear · help',
   ].join('\n');
-
-  const getPods = (ns) => {
-    const list = ns ? pods.filter((p) => p.ns === ns) : pods;
-    if (!list.length) return [`No resources found in ${ns} namespace.`, 'err'];
-    return [table([['NAMESPACE', 'NAME', 'READY', 'STATUS', 'RESTARTS'],
-      ...list.map((p) => [p.ns, `${p.name}-${p.id}`, '1/1', p.busy ? 'ContainerCreating' : 'Running', p.restarts])])];
-  };
 
   const run = (raw) => {
     const cmd = raw.trim().replace(/\s+/g, ' ');
     if (!cmd) return;
     print('$ ' + cmd, 'in');
-    const a = cmd.replace(/^k /, 'kubectl ').split(' ');
+    const a = cmd.replace(/^k /, 'kubectl ').replace(/^tf /, 'terraform ').split(' ');
     const [c0, c1, c2] = a;
 
     if (cmd === 'clear') { out.textContent = ''; return; }
-    if (cmd === 'help' || cmd === 'kubectl' || cmd === 'kubectl --help') return print(HELP);
-    if (cmd === 'whoami') return print('visitor (cluster-admin, somehow)');
+    if (cmd === 'help') return print(HELP);
+    if (cmd === 'whoami') return print('visitor (Reader role, least privilege applies)');
     if (cmd === 'contact') return print('email     sagarsheera@gmail.com\nlinkedin  linkedin.com/in/sagar-s-heera\ngithub    github.com/Sagar-S-Heera');
-    if (/^(\.\/)?failover(\.sh)?$/.test(cmd) || cmd.startsWith('./run-failover-drill.sh')) {
+    if (cmd === 'certs') return print(table([['CREDENTIAL', 'ISSUER'], ...CERTS]));
+    if (/^(sudo|rm) /.test(cmd)) return print('AuthorizationFailed: nice try. RBAC says no.', 'err');
+
+    if (c0 === 'skills') {
+      if (c1 && !AREAS[c1]) return print(`unknown area "${c1}". Areas: ${Object.keys(AREAS).join(', ')}`, 'err');
+      const keys = c1 ? [c1] : Object.keys(AREAS);
+      return print(keys.map((k) => `${pad(k, 13)}${AREAS[k].tags.join(', ')}`).join('\n'));
+    }
+    if (c0 === 'terraform') {
+      if (c1 === 'plan') return print(tfApplied ? 'No changes. Your infrastructure matches the configuration.' : planText());
+      if (c1 === 'apply') {
+        if (!tfApply()) return print('Error: workspace is locked by a run in progress', 'err');
+        goTo('iac');
+        return print('run queued in Terraform Cloud, scrolling to the plan stage');
+      }
+      if (c1 === 'destroy') return print('Error: Sentinel policy check failed. Nobody destroys prod from a portfolio.', 'err');
+      return print('Usage: terraform plan | apply', 'err');
+    }
+    if (c0 === 'gh') {
+      if (c1 === 'workflow' && c2 === 'run') {
+        if (!runPipeline()) return print('a run is already in progress', 'err');
+        goTo('pipelines');
+        return print(`✓ Created workflow_dispatch event for deploy.yml (run #${runNo})`);
+      }
+      if (c1 === 'run' && c2 === 'list') {
+        return print(runNo ? table([['STATUS', 'WORKFLOW', 'RUN'], ...Array.from({ length: runNo }, (_, i) => [i + 1 === runNo && pipeBusy ? 'in_progress' : 'success', 'deploy.yml', '#' + (i + 1)]).reverse()])
+          : 'no runs yet. Try "gh workflow run deploy.yml".');
+      }
+      return print('Usage: gh workflow run deploy.yml | gh run list', 'err');
+    }
+    if (c0 === 'az') {
+      return print(table([['PRINCIPAL', 'ROLE', 'SCOPE'],
+        ['platform-team', 'Contributor', 'production subscriptions'],
+        ['developers', 'AKS Cluster User', 'aks clusters (Azure AD group)'],
+        ['pipelines', 'scoped service principal', 'per environment'],
+        ['everyone else', 'Reader, or nothing', 'least privilege']]) + '\n\n(illustrative)');
+    }
+    if (c0 === 'git' && c1 === 'log') {
+      return print(ROLES.map((r, i) => `${pad(r.when, 22)}${r.role}, ${r.org}${i === 0 ? '  (HEAD)' : ''}`).join('\n'));
+    }
+    if (/^(\.\/)?failover(\.sh)?( .*)?$/.test(cmd)) {
       if (drBtn.disabled) return print('a drill is already running', 'err');
       runDrill();
-      $('dr').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      goTo('reliability');
       return print('drill started, scrolling to the failover panel');
     }
-    if (/^(sudo|rm) /.test(cmd)) return print('nice try. RBAC says no.', 'err');
-    if (c0 !== 'kubectl') return print(`sh: ${c0}: command not found. Try "help".`, 'err');
-
-    if (c1 === 'get') {
-      if (/^(pods?|po)$/.test(c2)) {
-        const i = a.indexOf('-n');
-        return print(...getPods(i > -1 ? a[i + 1] : null));
+    if (c0 === 'kubectl') {
+      if (c1 === 'get' && /^(pods?|po)$/.test(c2)) {
+        return print(table([['NAME', 'READY', 'STATUS', 'RESTARTS'],
+          ...pods.map((p) => [`${p.name}-${p.id}`, '1/1', p.busy ? 'ContainerCreating' : 'Running', p.restarts])]));
       }
-      if (/^(ns|namespaces?)$/.test(c2)) {
-        return print(table([['NAME', 'STATUS', 'PODS'], ...NAMESPACES.map((n) => [n.ns, 'Active', n.pods.length])]));
+      if (c1 === 'delete' && /^pods?$/.test(c2)) {
+        const q = (a[3] || '').toLowerCase();
+        const p = pods.find((x) => q && (`${x.name}-${x.id}` === q || x.name === q));
+        if (!p) return print(`Error from server (NotFound): pods "${a[3] || ''}" not found`, 'err');
+        const old = `${p.name}-${p.id}`;
+        if (!killPod(p)) return print(`pod "${old}" is already restarting`, 'err');
+        print(`pod "${old}" deleted`);
+        setTimeout(() => print(`replicaset recreated ${p.name}-${p.id} (1/1 Running)`), T(1700));
+        return;
       }
-      if (/^(certificates?|certs?)$/.test(c2)) {
-        return print(table([['NAME', 'READY', 'ISSUER'], ...CERTS.map((c) => [c.name, 'True', c.issuer])]));
-      }
-      if (/^(events?|ev)$/.test(c2)) {
-        return print(EVENTS.map(([w, r, m]) => `${pad(w, 6)} Normal  ${pad(r, 18)} ${m}`).join('\n'));
-      }
-      if (/^(deploy|deployments?)$/.test(c2)) {
-        return print(table([['NAME', 'READY', 'UP-TO-DATE', 'AGE'], ['career', '1/1', '1', uptime()]]));
-      }
-      if (/^engineers?$/.test(c2)) {
-        return print(table([['NAME', 'ROLE', 'STATUS', 'AGE'], ['sagar-s-heera', 'senior-devops', 'Running', uptime()]]));
-      }
-      return print(`error: the server doesn't have a resource type "${c2 || ''}"`, 'err');
+      return print('Usage: kubectl get pods | kubectl delete pod <name>', 'err');
     }
-    if (c1 === 'rollout' && c2 === 'history') {
-      return print('deployment.apps/career\n' + table([['REVISION', 'ROLE', 'ORG', 'PERIOD', 'CHANGE-CAUSE'],
-        ...[...REVISIONS].reverse().map((r) => [r.rev, r.role, r.org, r.when, r.cause])]));
-    }
-    if (c1 === 'rollout' && c2 === 'undo') return print('error: rollback refused. Career only rolls forward.', 'err');
-    if (c1 === 'describe') {
-      return print([
-        'Name:         sagar-s-heera',
-        'Kind:         Engineer',
-        'Role:         Senior DevOps Engineer',
-        'Employer:     Optym',
-        'Location:     Bengaluru, India',
-        'Age:          ' + uptime(),
-        'Status:       Running',
-        'Focus:        Azure, Kubernetes (AKS), Terraform, disaster recovery',
-        'Certs:        CKAD, AZ-400, Terraform Associate',
-        'Events:       run "kubectl get events"',
-      ].join('\n'));
-    }
-    if (c1 === 'delete' && /^pods?$/.test(c2)) {
-      const q = (a[3] || '').toLowerCase();
-      const p = pods.find((x) => q && (`${x.name}-${x.id}` === q || x.name === q));
-      if (!p) return print(`Error from server (NotFound): pods "${a[3] || ''}" not found`, 'err');
-      const old = `${p.name}-${p.id}`;
-      if (!killPod(p)) return print(`pod "${old}" is already restarting`, 'err');
-      print(`pod "${old}" deleted`);
-      setTimeout(() => print(`replicaset recreated ${p.name}-${p.id} (1/1 Running)`), T(1700));
-      return;
-    }
-    if (c1 === 'logs') return print('all quiet. No errors in the last ' + uptime() + '.');
-    return print(`error: unknown command "${a.slice(1).join(' ')}". Try "help".`, 'err');
+    return print(`sh: ${c0}: command not found. Try "help".`, 'err');
   };
 
   $('term-form').addEventListener('submit', (e) => {
@@ -343,13 +417,13 @@
     else if (e.key === 'ArrowDown' && hIdx < history.length) { e.preventDefault(); input.value = history[++hIdx] || ''; }
   });
 
-  ['kubectl get pods -n security', 'kubectl rollout history deploy/career', 'kubectl get certificates',
-    'kubectl describe engineer sagar', 'kubectl delete pod terraform', './failover.sh', 'help'].forEach((c) => {
+  ['skills', 'terraform apply', 'gh workflow run deploy.yml', 'kubectl delete pod helm',
+    './failover.sh', 'az role assignment list', 'git log', 'help'].forEach((c) => {
     const b = el('button', '', c);
     b.type = 'button';
     b.addEventListener('click', () => run(c));
     $('chips').append(b);
   });
 
-  print('Connected to sagar-prod. Type "help" to see what you can run.');
+  print('Connected. Type "help" to see what you can run.');
 })();

@@ -1,6 +1,6 @@
 # portfolio
 
-Personal site of Sagar S Heera, Senior DevOps Engineer. The page behaves like a Kubernetes cluster: skills run as pods you can delete, the career is a rollout history, and there is a failover drill and a small `kubectl` shell.
+Personal site of Sagar S Heera, Senior DevOps Engineer. The page is laid out as a delivery pipeline (plan, build, deploy, operate, secure) and each stage is interactive: a Terraform apply, a pipeline run, deletable pods, a failover drill, plus a small shell.
 
 Live: https://sagar-s-heera.github.io/portfolio/
 

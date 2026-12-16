@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sagar S Heera · Senior DevOps Engineer</title>
-<meta name="description" content="Sagar S Heera, Senior DevOps Engineer in Bengaluru. Azure, Kubernetes, Terraform, disaster recovery. A portfolio you can operate like a cluster.">
+<meta name="description" content="Sagar S Heera, Senior DevOps Engineer in Bengaluru. Terraform, CI/CD pipelines, Kubernetes, disaster recovery and identity on Azure. A portfolio you can run like a platform.">
 <meta property="og:title" content="Sagar S Heera · Senior DevOps Engineer">
-<meta property="og:description" content="Azure, Kubernetes, Terraform, disaster recovery. A portfolio you can operate like a cluster.">
+<meta property="og:description" content="Terraform, CI/CD pipelines, Kubernetes, disaster recovery and identity on Azure. A portfolio you can run like a platform.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0e14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%234f8cff'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230a0e14'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e14'/%3E%3Cpath d='M6 16h6l3-7 4 14 3-7h4' fill='none' stroke='%234f8cff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,14 +22,16 @@
   <div class="bar-in">
     <a class="ctx" href="#top" aria-label="Back to top">
       <span class="dot ok" aria-hidden="true"></span>
-      <span class="ctx-name">sagar-prod</span>
-      <span class="ctx-meta">Healthy · up <span id="uptime">3y</span></span>
+      <span class="ctx-name">sagar/platform</span>
+      <span class="ctx-meta">passing · up <span id="uptime">3y</span></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#pods">pods</a>
-      <a href="#rollout">rollout</a>
-      <a href="#dr">failover</a>
-      <a href="#certs">certs</a>
+      <a href="#iac">plan</a>
+      <a href="#pipelines">build</a>
+      <a href="#runtime">deploy</a>
+      <a href="#reliability">operate</a>
+      <a href="#identity">secure</a>
+      <a href="#career">career</a>
       <a href="#shell">shell</a>
       <a href="#contact" class="nav-cta">contact</a>
     </nav>
@@ -39,75 +41,101 @@
 <main id="main">
   <section class="hero" id="top">
     <div class="hero-copy">
-      <p class="cmd"><span class="ps">$</span> kubectl get engineer sagar -o yaml</p>
+      <p class="cmd"><span class="ps">$</span> whoami</p>
       <h1>Sagar S Heera</h1>
-      <p class="role">Senior DevOps Engineer · Bengaluru</p>
-      <p class="lede">I keep production running on Azure and Kubernetes, and I rehearse the day it doesn't. Nearly four years of multi-region AKS, Terraform and disaster recovery at Optym.</p>
+      <p class="role">Senior DevOps Engineer · Platform · Bengaluru</p>
+      <p class="lede">I build the platform other engineers ship on: Terraform for the infrastructure, pipelines for delivery, Kubernetes for the runtime, and failover drills for the day something breaks. Nearly four years of it at Optym, on Azure.</p>
       <div class="actions">
         <a class="btn primary" href="#contact">Get in touch</a>
         <a class="btn" href="#shell">Open the shell</a>
       </div>
     </div>
-    <pre class="yaml" aria-label="Profile as a Kubernetes manifest"><code><span class="k">apiVersion</span>: people/v1
-<span class="k">kind</span>: Engineer
-<span class="k">metadata</span>:
-  <span class="k">name</span>: sagar-s-heera
-  <span class="k">labels</span>:
-    <span class="k">role</span>: senior-devops
-    <span class="k">cloud</span>: azure
-<span class="k">spec</span>:
-  <span class="k">employer</span>: Optym
-  <span class="k">location</span>: Bengaluru, India
-  <span class="k">focus</span>:
-    - kubernetes
-    - terraform
-    - disaster-recovery
-  <span class="k">certifications</span>: [CKAD, AZ-400, Terraform]
-<span class="k">status</span>:
-  <span class="k">phase</span>: <span class="v-ok">Running</span>
-  <span class="k">restarts</span>: 0
-  <span class="k">openToConversations</span>: <span class="v-ok">true</span></code></pre>
+    <div class="run" aria-label="What I work on, as pipeline stages">
+      <div class="run-head"><span class="dot ok" aria-hidden="true"></span><b>platform.yml</b><span>5 stages · passing</span></div>
+      <a class="run-row" href="#iac"><i aria-hidden="true">✓</i><b>plan</b><span>Terraform, Terraform Cloud</span></a>
+      <a class="run-row" href="#pipelines"><i aria-hidden="true">✓</i><b>build</b><span>Azure Pipelines, GitHub Actions</span></a>
+      <a class="run-row" href="#runtime"><i aria-hidden="true">✓</i><b>deploy</b><span>AKS, Helm, Docker</span></a>
+      <a class="run-row" href="#reliability"><i aria-hidden="true">✓</i><b>operate</b><span>DR, failover, Datadog</span></a>
+      <a class="run-row" href="#identity"><i aria-hidden="true">✓</i><b>secure</b><span>Azure AD, Keycloak, SOC2</span></a>
+    </div>
   </section>
 
   <section class="stats" aria-label="Key numbers">
-    <div><b>40+</b><span>AKS nodes administered</span></div>
-    <div><b>1,000+</b><span>pods across regions</span></div>
+    <div><b>2</b><span>CI/CD platform migrations</span></div>
+    <div><b>1,000+</b><span>pods on 40+ AKS nodes</span></div>
     <div><b>99.9%+</b><span>uptime on HA services</span></div>
     <div><b>3</b><span>industry certifications</span></div>
   </section>
 
-  <section id="pods">
-    <p class="cmd"><span class="ps">$</span> kubectl get pods --all-namespaces</p>
-    <h2>Skills, running as pods</h2>
-    <p class="sub">Each skill is a pod. Click one to delete it and the ReplicaSet brings it straight back.</p>
+  <section id="iac">
+    <p class="cmd"><span class="stage">01 plan</span><span class="ps">$</span> terraform plan</p>
+    <h2>Infrastructure as code</h2>
+    <p class="sub">Nothing reaches a subscription by hand. I built the Terraform framework behind our private AKS clusters, wired to Azure AD RBAC and private SQL Servers, and run it through Terraform Cloud.</p>
+    <div class="split">
+      <div class="tf">
+        <div class="tf-head"><span>Terraform Cloud</span><span>workspace: platform-prod</span></div>
+        <pre class="tf-out" id="tf-out" aria-live="polite"></pre>
+        <div class="tf-foot">
+          <button class="btn primary" id="tf-btn" type="button">terraform apply</button>
+          <span class="note">Illustrative plan, built from things I have shipped.</span>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>Private by default.</b> AKS clusters and SQL Servers with no public endpoints.</li>
+        <li><b>Access in code.</b> Azure AD RBAC role assignments live next to the resources they guard.</li>
+        <li><b>Reviewed runs.</b> Plans and applies go through Terraform Cloud workspaces, not laptops.</li>
+        <li><b>Repeatable regions.</b> The same modules stand up the standby region for disaster recovery.</li>
+      </ul>
+    </div>
+    <div class="tags" data-tags="iac"></div>
+  </section>
+
+  <section id="pipelines">
+    <p class="cmd"><span class="stage">02 build</span><span class="ps">$</span> gh workflow run deploy.yml</p>
+    <h2>Pipelines and workflows</h2>
+    <p class="sub">I design delivery pipelines for .NET, Node.js and Java services, and I have moved the whole CI/CD estate twice without stopping releases.</p>
+    <div class="pipe">
+      <div class="pipe-head">
+        <span><b>deploy.yml</b> · <span id="pipe-status">idle</span></span>
+        <button class="btn primary" id="pipe-btn" type="button">Run pipeline</button>
+      </div>
+      <ol class="stages" id="stages"></ol>
+    </div>
+    <div class="migrate" aria-label="CI/CD platform migrations">
+      <div class="plat"><b>TeamCity</b><span>where it started</span></div>
+      <div class="hop"><span>led the migration<br>zero downtime</span></div>
+      <div class="plat"><b>Azure DevOps</b><span>Azure Pipelines, Helm releases</span></div>
+      <div class="hop"><span>pipelines become<br>Actions workflows</span></div>
+      <div class="plat now"><b>GitHub Enterprise</b><span>GitHub Actions</span></div>
+    </div>
+    <div class="tags" data-tags="pipelines"></div>
+  </section>
+
+  <section id="runtime">
+    <p class="cmd"><span class="stage">03 deploy</span><span class="ps">$</span> kubectl get pods</p>
+    <h2>The runtime</h2>
+    <p class="sub">Multi-region AKS, 40+ nodes and 1,000+ pods, released with Helm. Before that, legacy apps I containerized onto on-premises Rancher. Click a pod to delete it; the ReplicaSet brings it back.</p>
     <div class="podbar" aria-live="polite">
       <span><span class="dot ok" aria-hidden="true"></span> <span id="pod-count">0</span> Running</span>
       <span>pods you deleted: <b id="kills">0</b></span>
       <span>availability: <b>100%</b></span>
     </div>
-    <div class="ns-grid" id="ns-grid"></div>
+    <div class="pods" id="pods"></div>
   </section>
 
-  <section id="rollout">
-    <p class="cmd"><span class="ps">$</span> kubectl rollout history deployment/career</p>
-    <h2>Career, one revision at a time</h2>
-    <p class="sub">Every role is a rollout. No rollbacks so far.</p>
-    <ol class="revs" id="revs"></ol>
-  </section>
-
-  <section id="dr">
-    <p class="cmd"><span class="ps">$</span> ./run-failover-drill.sh --region primary</p>
-    <h2>Run a failover drill</h2>
+  <section id="reliability">
+    <p class="cmd"><span class="stage">04 operate</span><span class="ps">$</span> ./failover.sh --region primary</p>
+    <h2>Reliability and disaster recovery</h2>
     <p class="sub">I architect disaster recovery pipelines and lead quarterly multi-region failover drills. This is a toy version of one: take the primary region down and watch traffic move.</p>
-    <div class="dr">
+    <div class="dr" id="dr">
       <div class="regions">
         <div class="region" id="reg-a" data-state="active">
-          <div class="region-head"><span class="dot" aria-hidden="true"></span><b>region-primary</b><span class="tag" data-role></span></div>
+          <div class="region-head"><span class="dot" aria-hidden="true"></span><b>region-primary</b><span class="tag"></span></div>
           <ul><li>AKS workloads</li><li>Azure SQL</li><li>MongoDB Atlas</li></ul>
         </div>
         <div class="traffic" id="traffic" data-to="a" aria-hidden="true"><span>traffic</span><i></i></div>
         <div class="region" id="reg-b" data-state="standby">
-          <div class="region-head"><span class="dot" aria-hidden="true"></span><b>region-dr</b><span class="tag" data-role></span></div>
+          <div class="region-head"><span class="dot" aria-hidden="true"></span><b>region-dr</b><span class="tag"></span></div>
           <ul><li>AKS workloads</li><li>Azure SQL replica</li><li>Continuous backup, PITR</li></ul>
         </div>
       </div>
@@ -121,29 +149,49 @@
         <p class="note">Simulation. Timings are illustrative, not production figures.</p>
       </div>
     </div>
+    <div class="tags" data-tags="reliability"></div>
+  </section>
+
+  <section id="identity">
+    <p class="cmd"><span class="stage">05 secure</span><span class="ps">$</span> az role assignment list --all</p>
+    <h2>Identity and security</h2>
+    <p class="sub">Least privilege is the default, and the evidence for SOC2 comes out of the same configuration.</p>
+    <div class="cards">
+      <div class="card"><h3>Azure AD and RBAC</h3><p>Least-privilege role assignments across every production subscription, and AKS access tied to Azure AD groups.</p></div>
+      <div class="card"><h3>Keycloak</h3><p>Centralized IAM with OAuth 2.0 and OpenID Connect for all application tenants.</p></div>
+      <div class="card"><h3>Secrets and encryption</h3><p>Key Vault with purge protection, Azure Disk Encryption on the nodes that need it.</p></div>
+      <div class="card"><h3>Compliance</h3><p>SOC2 controls upheld, Azure Defender recommendations applied across production.</p></div>
+    </div>
+    <div class="tags" data-tags="identity"></div>
+  </section>
+
+  <section id="career">
+    <p class="cmd"><span class="ps">$</span> git log --first-parent career</p>
+    <h2>Career</h2>
+    <ol class="revs" id="revs"></ol>
   </section>
 
   <section id="certs">
-    <p class="cmd"><span class="ps">$</span> kubectl get certificates</p>
-    <h2>Certificates</h2>
+    <p class="cmd"><span class="ps">$</span> cat certifications.txt</p>
+    <h2>Certifications</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Name</th><th>Ready</th><th>Issuer</th><th>Credential</th></tr></thead>
+        <thead><tr><th>Credential</th><th>Issuer</th></tr></thead>
         <tbody id="cert-rows"></tbody>
       </table>
     </div>
   </section>
 
   <section id="events">
-    <p class="cmd"><span class="ps">$</span> kubectl get events --sort-by=.lastTimestamp</p>
-    <h2>Events worth logging</h2>
+    <p class="cmd"><span class="ps">$</span> tail highlights.log</p>
+    <h2>Highlights</h2>
     <ul class="events" id="event-list"></ul>
   </section>
 
   <section id="shell">
-    <p class="cmd"><span class="ps">$</span> kubectl exec -it sagar -- sh</p>
+    <p class="cmd"><span class="ps">$</span> ssh visitor@sagar</p>
     <h2>Prefer a shell?</h2>
-    <p class="sub">The whole site is queryable. Type a command or tap one below.</p>
+    <p class="sub">The whole site is scriptable. Type a command or tap one below.</p>
     <div class="term">
       <div class="term-out" id="term-out" role="log" aria-live="polite" tabindex="0" aria-label="Terminal output"></div>
       <form class="term-in" id="term-form" autocomplete="off">
@@ -155,9 +203,9 @@
   </section>
 
   <section id="contact" class="contact">
-    <p class="cmd"><span class="ps">$</span> kubectl port-forward svc/sagar 443:443</p>
+    <p class="cmd"><span class="ps">$</span> gh issue create --title "Let's talk"</p>
     <h2>Let's talk</h2>
-    <p class="sub">Building or hardening a platform on Azure and Kubernetes? I'm happy to compare notes.</p>
+    <p class="sub">Building or hardening a platform on Azure? I'm happy to compare notes.</p>
     <div class="actions">
       <a class="btn primary" href="mailto:sagarsheera@gmail.com">sagarsheera@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/sagar-s-heera" rel="noopener">LinkedIn</a>
@@ -168,7 +216,7 @@
 
 <footer>
   <span>Sagar S Heera · Bengaluru, India</span>
-  <span>Plain HTML, CSS and JS, deployed by GitHub Actions.</span>
+  <span>Plain HTML, CSS and JS, deployed by a GitHub Actions workflow.</span>
 </footer>
 
 <script src="app.js"></script>
