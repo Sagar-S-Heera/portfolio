@@ -4,189 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sagar S Heera · Senior DevOps Engineer</title>
-<meta name="description" content="Sagar S Heera, Senior DevOps Engineer in Bengaluru. Azure, CI/CD, Terraform, Kubernetes and disaster recovery.">
+<meta name="description" content="Sagar S Heera, Senior DevOps Engineer in Bengaluru. Azure platforms: Terraform-provisioned private AKS, CI/CD migrations and multi-region disaster recovery.">
 <meta property="og:title" content="Sagar S Heera · Senior DevOps Engineer">
-<meta property="og:description" content="Azure, CI/CD, Terraform, Kubernetes and disaster recovery.">
+<meta property="og:description" content="Azure platforms: Terraform-provisioned private AKS, CI/CD migrations and multi-region disaster recovery.">
 <meta property="og:type" content="website">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark light">
+<script>
+  // Set the theme before first paint to avoid a flash.
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Cpath d='M8 21h6l4-10h6' fill='none' stroke='%23ff7a45' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-muted" d="M0 0 10 5 0 10z"/></marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-accent" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+</svg>
+
 <header class="bar">
-  <div class="wrap bar-in">
+  <div class="frame bar-in">
     <a class="brand" href="#top">Sagar S Heera</a>
     <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
       <a href="#work">Work</a>
-      <a href="#certifications">Certifications</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
       <a href="#contact">Contact</a>
+      <a href="Sagar-S-Heera-Resume.pdf" download>Résumé</a>
     </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
   </div>
 </header>
 
-<main id="main" class="wrap">
+<main id="main" class="frame">
+
+  <!-- ============ HERO ============ -->
   <section class="hero" id="top">
-    <p class="eyebrow">Senior DevOps Engineer · Bengaluru, India</p>
-    <h1>Sagar S Heera</h1>
-    <p class="lede">I build and run cloud platforms on Azure: infrastructure as code, CI/CD pipelines, Kubernetes, and disaster recovery that has been tested before it is needed.</p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:sagarsheera@gmail.com">Email me</a>
-      <a class="btn" href="Sagar-S-Heera-Resume.pdf" download>Download resume</a>
-      <a class="btn" href="https://www.linkedin.com/in/sagar-s-heera" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/Sagar-S-Heera" rel="noopener">GitHub</a>
+    <div class="hero-id">
+      <p class="kicker">Senior DevOps Engineer</p>
+      <h1>Sagar S Heera</h1>
+      <p class="lede">I build Azure platforms: Terraform-provisioned private AKS, two CI/CD platform migrations, and multi-region disaster recovery that is drilled every quarter.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:sagarsheera@gmail.com">Email me</a>
+        <a class="btn" href="Sagar-S-Heera-Resume.pdf" download>Download résumé</a>
+      </div>
     </div>
-    <dl class="stats">
-      <div><dt>Experience</dt><dd>Nearly 4 years</dd></div>
-      <div><dt>Kubernetes at scale</dt><dd>1,000+ pods</dd></div>
-      <div><dt>Service uptime</dt><dd>99.9%+</dd></div>
-      <div><dt>Platform migrations</dt><dd>2 delivered</dd></div>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Senior DevOps Engineer</dd></div>
+      <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
+      <div><dt>Local time</dt><dd><span id="clock"></span>IST · UTC+5:30</dd></div>
+      <div><dt>Focus</dt><dd>Azure · Terraform · AKS · CI/CD · DR</dd></div>
+      <div><dt>Certified</dt><dd>CKAD · AZ-400 · Terraform Associate</dd></div>
+      <div><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/sagar-s-heera" rel="noopener">LinkedIn</a> · <a href="https://github.com/Sagar-S-Heera" rel="noopener">GitHub</a></dd></div>
     </dl>
+
+    <figure class="fig hero-fig">
+      <div class="fig-scroll">
+        <svg class="diagram" viewBox="0 0 1040 440" role="img" aria-labelledby="dr-t dr-d">
+          <title id="dr-t">Multi-region active-passive pattern</title>
+          <desc id="dr-d">Users reach a traffic entry point that routes to the primary Azure region, which runs AKS workloads and IaaS and PaaS services. Disaster recovery pipelines keep a passive secondary region ready, and an automated failover path moves traffic there. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter.</desc>
+
+          <!-- users + entry -->
+          <rect class="box" x="20" y="142" width="104" height="56" rx="8"/>
+          <text class="lbl" x="72" y="175" text-anchor="middle">Users</text>
+          <path class="wire" d="M124 170H156" marker-end="url(#arr)"/>
+          <rect class="box" x="160" y="142" width="150" height="56" rx="8"/>
+          <text class="lbl" x="235" y="168" text-anchor="middle">Traffic entry</text>
+          <text class="sub" x="235" y="186" text-anchor="middle">global routing</text>
+
+          <!-- active path -->
+          <path class="wire-a" d="M310 160H370V100H426" marker-end="url(#arr-a)"/>
+          <!-- failover path -->
+          <path class="wire dash" d="M310 180H370V300H426" marker-end="url(#arr)"/>
+          <text class="sub" x="380" y="250">automated</text>
+          <text class="sub" x="380" y="266">failover</text>
+
+          <!-- primary region -->
+          <rect class="region-a" x="430" y="20" width="590" height="160" rx="12"/>
+          <text class="lbl strong" x="454" y="52">Primary region</text>
+          <rect class="tag-a" x="586" y="36" width="58" height="22" rx="11"/>
+          <text class="tag-text-a" x="615" y="51" text-anchor="middle">active</text>
+          <rect class="box" x="454" y="76" width="262" height="80" rx="8"/>
+          <text class="lbl" x="476" y="110">AKS workloads</text>
+          <text class="sub" x="476" y="132">.NET · Node.js · Java</text>
+          <rect class="box" x="736" y="76" width="262" height="80" rx="8"/>
+          <text class="lbl" x="758" y="110">IaaS + PaaS services</text>
+          <text class="sub" x="758" y="132">active-passive pairs</text>
+
+          <!-- DR pipelines -->
+          <path class="wire" d="M725 180V256" marker-end="url(#arr)"/>
+          <text class="sub" x="737" y="224">DR pipelines</text>
+
+          <!-- secondary region -->
+          <rect class="region" x="430" y="260" width="590" height="100" rx="12"/>
+          <text class="lbl strong" x="454" y="292">Secondary region</text>
+          <rect class="tag" x="608" y="276" width="70" height="22" rx="11"/>
+          <text class="tag-text" x="643" y="291" text-anchor="middle">passive</text>
+          <text class="sub" x="454" y="334">same workloads and services, on standby</text>
+
+          <!-- atlas -->
+          <rect class="box" x="430" y="380" width="590" height="44" rx="8"/>
+          <text class="lbl" x="454" y="407">MongoDB Atlas</text>
+          <text class="sub" x="590" y="407">continuous backup · point-in-time recovery</text>
+
+          <!-- drill note -->
+          <circle class="dot-a" cx="28" cy="398" r="5"/>
+          <text class="lbl" x="44" y="403">Failover drilled every quarter</text>
+        </svg>
+      </div>
+      <figcaption><span>Fig. 1</span> The multi-region active-passive pattern I run, generalised. No internal names, services or regions.</figcaption>
+    </figure>
   </section>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>I'm a Senior DevOps Engineer at Optym, where I have spent nearly four years on the infrastructure behind AI-powered optimization software for transportation and logistics.</p>
-    <p>My work covers the full path from commit to production: Terraform for provisioning, Azure DevOps and GitHub Actions for delivery, AKS for the runtime, and Datadog for visibility. I have led multi-region disaster recovery, moved our CI/CD platform twice, and kept the estate SOC2 compliant along the way.</p>
+  <!-- ============ WORK ============ -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h">Selected work</h2>
+      <p>The three pieces of work I'd most like to talk through.</p>
+    </div>
+
+    <div class="tiles">
+      <article class="tile">
+        <p class="kicker">Reliability</p>
+        <h3>Region failover, rehearsed every quarter</h3>
+        <p>I architected the end-to-end disaster recovery pipelines and the active-passive configurations for IaaS and PaaS services across Azure regions, and I lead the quarterly multi-region failover drills. The pattern is in Fig. 1.</p>
+        <ul class="points">
+          <li>Disaster recovery and business-continuity workflows fully automated, reaching near-zero RTO across Azure regions.</li>
+          <li>99.9%+ uptime on the high-availability services.</li>
+          <li>MongoDB Atlas on continuous backup with point-in-time recovery.</li>
+          <li>Led critical production recoveries and brought mean time to recovery down.</li>
+        </ul>
+        <p class="chips"><span>Azure</span><span>AKS</span><span>MongoDB Atlas</span><span>Active-passive</span></p>
+      </article>
+
+      <article class="tile">
+        <p class="kicker">Infrastructure as code</p>
+        <h3>A Terraform framework for private AKS</h3>
+        <p>Private AKS clusters and private SQL Servers, provisioned from one Terraform framework and wired into Azure AD RBAC, so least-privilege access is built in rather than added later.</p>
+        <figure class="fig">
+          <div class="fig-scroll">
+            <svg class="diagram sm" viewBox="0 0 520 300" role="img" aria-labelledby="tf-t tf-d">
+              <title id="tf-t">Terraform framework for private AKS</title>
+              <desc id="tf-d">A Terraform framework provisions a private AKS cluster and a private SQL Server, both reachable only privately. Azure AD supplies role-based access control for the cluster.</desc>
+              <rect class="box-a" x="8" y="110" width="124" height="80" rx="8"/>
+              <text class="lbl strong" x="22" y="145">Terraform</text>
+              <text class="sub" x="22" y="167">framework</text>
+              <rect class="region" x="166" y="10" width="206" height="280" rx="12"/>
+              <text class="sub" x="182" y="36">private access only</text>
+              <path class="wire-a draw" pathLength="1" d="M132 140H150V92H178"/>
+              <path class="wire" d="M132 160H150V206H178" marker-end="url(#arr)"/>
+              <rect class="box" x="182" y="56" width="174" height="72" rx="8"/>
+              <text class="lbl" x="198" y="88">Private AKS</text>
+              <text class="sub" x="198" y="110">cluster</text>
+              <rect class="box" x="182" y="170" width="174" height="72" rx="8"/>
+              <text class="lbl" x="198" y="202">Private SQL</text>
+              <text class="sub" x="198" y="224">Server</text>
+              <rect class="box" x="402" y="56" width="110" height="72" rx="8"/>
+              <text class="lbl" x="416" y="88">Azure AD</text>
+              <text class="sub" x="416" y="110">RBAC</text>
+              <path class="wire" d="M402 92H360" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+        </figure>
+        <p class="chips"><span>Terraform</span><span>AKS</span><span>Azure AD RBAC</span><span>Azure SQL</span></p>
+      </article>
+
+      <article class="tile wide">
+        <div class="tile-text">
+          <p class="kicker">CI/CD</p>
+          <h3>Two CI/CD platform migrations</h3>
+          <p>I led the zero-downtime move from TeamCity to Azure DevOps, and designed the delivery pipelines for .NET, Node.js and Java services with Helm charts. Then I moved CI/CD from Azure DevOps to GitHub Enterprise, taking the pipelines to GitHub Actions workflows.</p>
+          <p class="chips"><span>GitHub Enterprise</span><span>GitHub Actions</span><span>Azure DevOps</span><span>TeamCity</span><span>Helm</span></p>
+        </div>
+        <figure class="fig">
+          <div class="fig-scroll">
+            <svg class="diagram sm" viewBox="0 0 700 250" role="img" aria-labelledby="ci-t ci-d">
+              <title id="ci-t">CI/CD platform migrations</title>
+              <desc id="ci-d">CI/CD moved from TeamCity to Azure DevOps in a zero-downtime migration, then from Azure DevOps to GitHub Enterprise, where the pipelines became GitHub Actions workflows. On every platform the pipelines build .NET, Node.js and Java services and ship them with Helm charts to Kubernetes on AKS.</desc>
+              <rect class="box" x="6" y="48" width="200" height="68" rx="8"/>
+              <text class="lbl" x="20" y="78">TeamCity</text>
+              <text class="sub" x="20" y="100">where it started</text>
+              <path class="wire" d="M206 82H246" marker-end="url(#arr)"/>
+              <text class="sub" x="228" y="22" text-anchor="middle">led ·</text>
+              <text class="sub" x="228" y="40" text-anchor="middle">zero downtime</text>
+              <rect class="box" x="250" y="48" width="200" height="68" rx="8"/>
+              <text class="lbl" x="264" y="78">Azure DevOps</text>
+              <text class="sub" x="264" y="100">Azure Pipelines</text>
+              <path class="wire-a draw" pathLength="1" d="M450 82H490"/>
+              <text class="sub" x="472" y="22" text-anchor="middle">pipelines to</text>
+              <text class="sub" x="472" y="40" text-anchor="middle">workflows</text>
+              <rect class="box-a" x="494" y="48" width="200" height="68" rx="8"/>
+              <text class="lbl strong" x="508" y="78">GitHub Enterprise</text>
+              <text class="sub" x="508" y="100">GitHub Actions</text>
+              <text class="sub" x="6" y="152">what the pipelines ship, on every platform</text>
+              <path class="wire faint" d="M6 164H694"/>
+              <rect class="box" x="6" y="180" width="200" height="56" rx="8"/>
+              <text class="lbl" x="20" y="213" style="font-size:14px">.NET · Node.js · Java</text>
+              <path class="wire" d="M206 208H246" marker-end="url(#arr)"/>
+              <rect class="box" x="250" y="180" width="200" height="56" rx="8"/>
+              <text class="lbl" x="264" y="213">Helm charts</text>
+              <path class="wire" d="M450 208H490" marker-end="url(#arr)"/>
+              <rect class="box" x="494" y="180" width="200" height="56" rx="8"/>
+              <text class="lbl" x="508" y="213">Kubernetes (AKS)</text>
+            </svg>
+          </div>
+        </figure>
+      </article>
+    </div>
+
+    <div class="minis">
+      <article class="mini">
+        <h3>Identity for every tenant</h3>
+        <p>Deployed Keycloak for centralised IAM, with OAuth 2.0 and OpenID Connect authentication across all application tenants.</p>
+        <p class="chips"><span>Keycloak</span><span>OIDC</span></p>
+      </article>
+      <article class="mini">
+        <h3>Kubernetes at scale</h3>
+        <p>Administered AKS environments of 40+ nodes and 1,000+ pods across multiple regions, proactively resolving service-impacting issues.</p>
+        <p class="chips"><span>AKS</span><span>Helm</span></p>
+      </article>
+      <article class="mini">
+        <h3>Observability</h3>
+        <p>Built Datadog dashboards for Kubernetes clusters, Azure infrastructure and APM, for proactive incident detection.</p>
+        <p class="chips"><span>Datadog</span><span>APM</span></p>
+      </article>
+      <article class="mini">
+        <h3>Security and compliance</h3>
+        <p>Least-privilege RBAC and Azure Defender recommendations across production, plus disk encryption and Key Vault purge protection for SOC2.</p>
+        <p class="chips"><span>Key Vault</span><span>SOC2</span></p>
+      </article>
+    </div>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <dl class="skills">
-      <div><dt>CI/CD</dt><dd><span>Azure DevOps</span><span>Azure Pipelines</span><span>GitHub Enterprise</span><span>GitHub Actions</span><span>TeamCity</span><span>Helm</span></dd></div>
-      <div><dt>Infrastructure as code</dt><dd><span>Terraform</span><span>Terraform Cloud</span><span>ARM Templates</span></dd></div>
-      <div><dt>Cloud</dt><dd><span>Microsoft Azure</span><span>AKS</span><span>App Service</span><span>ACI</span><span>Key Vault</span><span>Azure SQL</span><span>Blob Storage</span></dd></div>
-      <div><dt>Containers</dt><dd><span>Kubernetes</span><span>Docker</span><span>Helm Charts</span><span>Rancher</span></dd></div>
-      <div><dt>Identity and security</dt><dd><span>Azure AD</span><span>RBAC</span><span>Keycloak</span><span>OAuth 2.0 / OIDC</span><span>Disk Encryption</span><span>SOC2</span></dd></div>
-      <div><dt>Observability</dt><dd><span>Datadog APM, Logs, Metrics</span><span>Azure Monitor</span><span>Application Insights</span></dd></div>
-      <div><dt>Databases</dt><dd><span>MongoDB Atlas</span><span>Azure SQL Server</span><span>MySQL</span></dd></div>
-      <div><dt>Scripting</dt><dd><span>Bash</span><span>Python</span><span>PowerShell</span><span>YAML</span></dd></div>
-    </dl>
-  </section>
-
-  <section id="experience">
-    <h2>Experience</h2>
-    <ol class="jobs">
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="sec-head">
+      <h2 id="exp-h">Experience</h2>
+      <p>Nearly four years at Optym, which builds AI-powered optimisation software for transportation and logistics.</p>
+    </div>
+    <ol class="timeline">
       <li>
-        <div class="job-head"><h3>Senior DevOps Engineer</h3><span>Jan 2026 – Present</span></div>
-        <p class="org">Optym · Bengaluru</p>
-        <ul>
-          <li>Architected end-to-end disaster recovery pipelines and led quarterly multi-region failover drills.</li>
-          <li>Engineered active-passive configurations and automated failover for IaaS and PaaS services across Azure regions, holding 99.9%+ uptime.</li>
-          <li>Moved CI/CD from Azure DevOps to GitHub Enterprise, taking pipelines to GitHub Actions workflows.</li>
-          <li>Governed MongoDB Atlas environments with continuous backup and point-in-time recovery.</li>
-          <li>Led critical production recovery efforts and reduced mean time to recovery.</li>
-          <li>Enforced least-privilege RBAC and applied Azure Defender recommendations across all production subscriptions.</li>
-        </ul>
+        <p class="when">Jan 2026 – now</p>
+        <div>
+          <h3>Senior DevOps Engineer <span>· Optym</span></h3>
+          <p>Disaster recovery and multi-region failover, high availability across Azure regions, the move to GitHub Enterprise, MongoDB Atlas reliability, production incident leadership and security hardening.</p>
+        </div>
+      </li>
+      <li class="marker">
+        <p class="when">2024</p>
+        <div>
+          <h3>Optym Top Performer</h3>
+          <p>Recognised for contributions to mission-critical infrastructure projects.</p>
+        </div>
       </li>
       <li>
-        <div class="job-head"><h3>DevOps Engineer</h3><span>Aug 2023 – Jan 2026</span></div>
-        <p class="org">Optym · Bengaluru</p>
-        <ul>
-          <li>Designed and automated delivery pipelines for .NET, Node.js and Java applications with Azure DevOps and Helm charts.</li>
-          <li>Led a zero-downtime migration from TeamCity to Azure DevOps.</li>
-          <li>Built a Terraform framework for private AKS clusters with Azure AD RBAC and private SQL Servers.</li>
-          <li>Administered AKS environments of 40+ nodes and 1,000+ pods across multiple regions.</li>
-          <li>Deployed Keycloak for centralized IAM with OAuth 2.0 and OpenID Connect across all application tenants.</li>
-          <li>Implemented Datadog dashboards for Kubernetes clusters, Azure infrastructure and APM.</li>
-          <li>Applied Azure Disk Encryption and Key Vault purge protection to uphold SOC2 compliance.</li>
-        </ul>
+        <p class="when">Aug 2023 – Jan 2026</p>
+        <div>
+          <h3>DevOps Engineer <span>· Optym</span></h3>
+          <p>Multi-region AKS, delivery pipelines with Azure DevOps and Helm, the TeamCity migration, the Terraform framework for private AKS, Keycloak, Datadog, and SOC2 controls.</p>
+        </div>
       </li>
       <li>
-        <div class="job-head"><h3>Software Engineer Intern</h3><span>Feb 2023 – Aug 2023</span></div>
-        <p class="org">Optym · Bengaluru</p>
-        <ul>
-          <li>Built a full-stack SSL certificate monitoring platform with ReactJS and Node.js.</li>
-          <li>Containerized legacy applications and deployed them to on-premises Rancher clusters via Azure Pipelines.</li>
-          <li>Used Terraform to automate and standardize infrastructure provisioning.</li>
-        </ul>
+        <p class="when">Feb 2023 – Aug 2023</p>
+        <div>
+          <h3>Software Engineer Intern <span>· Optym</span></h3>
+          <p>Built an SSL certificate monitoring platform in ReactJS and Node.js, and containerised legacy applications onto on-premises Rancher clusters via Azure Pipelines.</p>
+        </div>
       </li>
       <li>
-        <div class="job-head"><h3>Data Analyst Intern</h3><span>Jun 2022 – Aug 2022</span></div>
-        <p class="org">Inflow Technologies · Bengaluru</p>
-        <ul>
-          <li>Ran time series analysis on web traffic patterns and built dashboards in Python and Tableau.</li>
-        </ul>
+        <p class="when">Jun 2022 – Aug 2022</p>
+        <div>
+          <h3>Data Analyst Intern <span>· Inflow Technologies</span></h3>
+          <p>Time series analysis of web traffic, with dashboards in Python and Tableau.</p>
+        </div>
       </li>
     </ol>
   </section>
 
-  <section id="work">
-    <h2>Selected work</h2>
-    <div class="cards">
-      <article>
-        <h3>Disaster recovery automation</h3>
-        <p>Fully automated disaster recovery and business continuity workflows, reaching near-zero RTO across Azure regions, verified in quarterly failover drills.</p>
-        <p class="meta">Azure · Active-passive · MongoDB Atlas PITR</p>
-      </article>
-      <article>
-        <h3>Azure DevOps to GitHub Enterprise</h3>
-        <p>Moved CI/CD from Azure DevOps to GitHub Enterprise, converting pipelines into GitHub Actions workflows.</p>
-        <p class="meta">GitHub Enterprise · GitHub Actions · Azure Pipelines</p>
-      </article>
-      <article>
-        <h3>TeamCity to Azure DevOps</h3>
-        <p>Led a zero-downtime CI/CD platform migration that improved pipeline reliability and reduced maintenance overhead.</p>
-        <p class="meta">Azure DevOps · TeamCity · Helm</p>
-      </article>
-      <article>
-        <h3>Terraform framework for private AKS</h3>
-        <p>A reusable Terraform framework for private AKS clusters, integrated with Azure AD RBAC and private SQL Servers for least-privilege access.</p>
-        <p class="meta">Terraform · Terraform Cloud · AKS · Azure AD</p>
-      </article>
-      <article>
-        <h3>Centralized identity with Keycloak</h3>
-        <p>One identity provider for every application tenant, with OAuth 2.0 and OpenID Connect authentication.</p>
-        <p class="meta">Keycloak · OAuth 2.0 · OIDC</p>
-      </article>
-      <article>
-        <h3>Observability with Datadog</h3>
-        <p>Dashboards and APM across Kubernetes clusters and Azure infrastructure, for proactive incident detection.</p>
-        <p class="meta">Datadog · Azure Monitor · Application Insights</p>
-      </article>
+  <!-- ============ STACK ============ -->
+  <section id="stack" aria-labelledby="stack-h">
+    <div class="sec-head">
+      <h2 id="stack-h">Stack</h2>
+      <p>Grouped by the job each tool does, and where it shows up in my work.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th scope="col">Job</th><th scope="col">Tools</th><th scope="col">Where it shows up</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Provision</th><td>Terraform, Terraform Cloud, ARM templates</td><td>The framework for private AKS and SQL Servers</td></tr>
+          <tr><th scope="row">Deliver</th><td>GitHub Enterprise, GitHub Actions, Azure DevOps, Helm, TeamCity</td><td>Two CI/CD platform migrations; pipelines for .NET, Node.js and Java</td></tr>
+          <tr><th scope="row">Run</th><td>Azure (AKS, App Service, ACI), Docker, Rancher</td><td>Multi-region AKS; legacy apps containerised onto Rancher</td></tr>
+          <tr><th scope="row">Data</th><td>MongoDB Atlas, Azure SQL Server, MySQL, Blob Storage</td><td>Continuous backup and point-in-time recovery; private SQL Servers</td></tr>
+          <tr><th scope="row">Identity and security</th><td>Azure AD, Keycloak, Key Vault, Azure Defender</td><td>Tenant IAM with OAuth 2.0 / OIDC, RBAC, SOC2 controls</td></tr>
+          <tr><th scope="row">Observe</th><td>Datadog, Azure Monitor, Application Insights</td><td>Cluster, infrastructure and APM dashboards</td></tr>
+          <tr><th scope="row">Script</th><td>Bash, Python, PowerShell, YAML</td><td>Automation and pipeline definitions</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <section id="certifications">
-    <h2>Certifications</h2>
-    <ul class="list">
-      <li><b>Certified Kubernetes Application Developer (CKAD)</b><span>Cloud Native Computing Foundation</span></li>
-      <li><b>Azure DevOps Engineer Expert (AZ-400)</b><span>Microsoft</span></li>
-      <li><b>HashiCorp Certified: Terraform Associate</b><span>HashiCorp</span></li>
+  <!-- ============ CREDENTIALS ============ -->
+  <section id="credentials" aria-labelledby="cred-h">
+    <div class="sec-head">
+      <h2 id="cred-h">Credentials</h2>
+    </div>
+    <ul class="creds">
+      <li><p class="kicker">CNCF</p><h3>Certified Kubernetes Application Developer</h3><p>CKAD</p></li>
+      <li><p class="kicker">Microsoft</p><h3>Azure DevOps Engineer Expert</h3><p>AZ-400</p></li>
+      <li><p class="kicker">HashiCorp</p><h3>Terraform Associate</h3><p>HashiCorp Certified</p></li>
     </ul>
+    <p class="edu">B.E. in Computer Science and Engineering, RNS Institute of Technology, 2019–2023 · GPA 9.24 / 10, First Class with Distinction · Best Project Award at NCCT-2023</p>
   </section>
 
-  <section id="education">
-    <h2>Education and awards</h2>
-    <ul class="list">
-      <li><b>B.E. in Computer Science and Engineering</b><span>RNS Institute of Technology, 2019 – 2023 · GPA 9.24 / 10, First Class with Distinction</span></li>
-      <li><b>Optym Top Performer 2024</b><span>For contributions to mission-critical infrastructure projects</span></li>
-      <li><b>Best Project Award, NCCT-2023</b><span>Solar panel detection and segmentation with EfficientNet-B7 and U-Net</span></li>
-    </ul>
-  </section>
-
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p>The quickest way to reach me is email. I'm also on LinkedIn.</p>
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Building or hardening a platform on Azure? <a href="mailto:sagarsheera@gmail.com">Let's talk.</a></h2>
     <div class="actions">
       <a class="btn primary" href="mailto:sagarsheera@gmail.com">sagarsheera@gmail.com</a>
-      <a class="btn" href="Sagar-S-Heera-Resume.pdf" download>Download resume</a>
       <a class="btn" href="https://www.linkedin.com/in/sagar-s-heera" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/Sagar-S-Heera" rel="noopener">GitHub</a>
+      <a class="btn" href="Sagar-S-Heera-Resume.pdf" download>Download résumé</a>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <span>© 2026 Sagar S Heera</span>
-  <span>Bengaluru, India</span>
+<footer class="frame foot">
+  <span>© 2026 Sagar S Heera · Bengaluru, India</span>
+  <span>A static site on GitHub Pages. Every push is checked for leftover placeholders before it deploys.</span>
 </footer>
+
+<script src="script.js" defer></script>
 </body>
 </html>
