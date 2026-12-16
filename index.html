@@ -40,9 +40,14 @@
       <a href="#contact">Contact</a>
       <a href="Sagar-S-Heera-Resume.pdf" download>Résumé</a>
     </nav>
-    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
+    <div class="tools">
+    <button class="icon-btn" id="sound" type="button" aria-pressed="true" aria-label="Click sounds">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
     </button>
+    </div>
   </div>
 </header>
 
@@ -284,6 +289,11 @@
         <p>Least-privilege RBAC and Azure Defender recommendations across production, plus disk encryption and Key Vault purge protection for SOC2.</p>
         <p class="chips"><span>Key Vault</span><span>SOC2</span></p>
       </article>
+      <article class="mini">
+        <h3>Edge security on Cloudflare</h3>
+        <p>Hands-on with the Cloudflare WAF. Set up Logpush and built monitors on the pushed logs, and set up Cloudflare Tunnel.</p>
+        <p class="chips"><span>Cloudflare WAF</span><span>Logpush</span><span>Tunnel</span></p>
+      </article>
     </div>
   </section>
 
@@ -294,18 +304,18 @@
       <p>Nearly four years at Optym, which builds AI-powered optimisation software for transportation and logistics.</p>
     </div>
     <ol class="timeline">
+      <li class="marker">
+        <p class="when">Q2 2026</p>
+        <div>
+          <h3>Optym Top Performer</h3>
+          <p>Recognised for contributions to mission-critical infrastructure projects.</p>
+        </div>
+      </li>
       <li>
         <p class="when">Jan 2026 – now</p>
         <div>
           <h3>Senior DevOps Engineer <span>· Optym</span></h3>
           <p>Disaster recovery and multi-region failover, high availability across Azure regions, the move to GitHub Enterprise, MongoDB Atlas reliability, production incident leadership and security hardening.</p>
-        </div>
-      </li>
-      <li class="marker">
-        <p class="when">2024</p>
-        <div>
-          <h3>Optym Top Performer</h3>
-          <p>Recognised for contributions to mission-critical infrastructure projects.</p>
         </div>
       </li>
       <li>
@@ -345,6 +355,7 @@
           <tr><th scope="row">Provision</th><td>Terraform, Terraform Cloud, ARM templates</td><td>The framework for private AKS and SQL Servers</td></tr>
           <tr><th scope="row">Deliver</th><td>GitHub Enterprise, GitHub Actions, Azure DevOps, Helm, TeamCity</td><td>Two CI/CD platform migrations; pipelines for .NET, Node.js and Java</td></tr>
           <tr><th scope="row">Run</th><td>Azure (AKS, App Service, ACI), Docker, Rancher</td><td>Multi-region AKS; legacy apps containerised onto Rancher</td></tr>
+          <tr><th scope="row">Edge</th><td>Cloudflare WAF, Logpush, Cloudflare Tunnel</td><td>WAF rules, monitors built on Logpush logs, Tunnel setup</td></tr>
           <tr><th scope="row">Data</th><td>MongoDB Atlas, Azure SQL Server, MySQL, Blob Storage</td><td>Continuous backup and point-in-time recovery; private SQL Servers</td></tr>
           <tr><th scope="row">Identity and security</th><td>Azure AD, Keycloak, Key Vault, Azure Defender</td><td>Tenant IAM with OAuth 2.0 / OIDC, RBAC, SOC2 controls</td></tr>
           <tr><th scope="row">Observe</th><td>Datadog, Azure Monitor, Application Insights</td><td>Cluster, infrastructure and APM dashboards</td></tr>
