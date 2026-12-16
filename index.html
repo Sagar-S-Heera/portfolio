@@ -70,7 +70,7 @@
 
     <figure class="fig hero-fig">
       <div class="fig-scroll">
-        <svg class="diagram" viewBox="0 0 1040 440" role="img" aria-labelledby="dr-t dr-d">
+        <svg class="diagram diagram-h" viewBox="0 0 1040 440" role="img" aria-labelledby="dr-t dr-d">
           <title id="dr-t">Multi-region active-passive pattern</title>
           <desc id="dr-d">Users reach a traffic entry point that routes to the primary Azure region, which runs AKS workloads and IaaS and PaaS services. Disaster recovery pipelines keep a passive secondary region ready, and an automated failover path moves traffic there. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter.</desc>
 
@@ -120,6 +120,47 @@
           <!-- drill note -->
           <circle class="dot-a" cx="28" cy="398" r="5"/>
           <text class="lbl" x="44" y="403">Failover drilled every quarter</text>
+        </svg>
+        <svg class="diagram diagram-v" viewBox="0 0 372 604" role="img" aria-labelledby="drv-t drv-d">
+          <title id="drv-t">Multi-region active-passive pattern</title>
+          <desc id="drv-d">Users reach a traffic entry point that routes to the primary Azure region, which runs AKS workloads and IaaS and PaaS services. Disaster recovery pipelines keep a passive secondary region ready, and an automated failover path moves traffic there. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter.</desc>
+          <rect class="box" x="10" y="10" width="120" height="50" rx="8"/>
+          <text class="lbl" x="70" y="40" text-anchor="middle">Users</text>
+          <path class="wire" d="M130 35H176" marker-end="url(#arr)"/>
+          <rect class="box" x="180" y="10" width="160" height="50" rx="8"/>
+          <text class="lbl" x="260" y="32" text-anchor="middle">Traffic entry</text>
+          <text class="sub" x="260" y="50" text-anchor="middle">global routing</text>
+          <path class="wire-a" d="M240 60V96" marker-end="url(#arr-a)"/>
+          <path class="wire dash" d="M340 35H358V398H344" marker-end="url(#arr)"/>
+
+          <rect class="region-a" x="10" y="100" width="330" height="196" rx="12"/>
+          <text class="lbl strong" x="26" y="130">Primary region</text>
+          <rect class="tag-a" x="166" y="114" width="58" height="22" rx="11"/>
+          <text class="tag-text-a" x="195" y="129" text-anchor="middle">active</text>
+          <rect class="box" x="26" y="146" width="298" height="62" rx="8"/>
+          <text class="lbl" x="42" y="173">AKS workloads</text>
+          <text class="sub" x="42" y="194">.NET · Node.js · Java</text>
+          <rect class="box" x="26" y="218" width="298" height="62" rx="8"/>
+          <text class="lbl" x="42" y="245">IaaS + PaaS services</text>
+          <text class="sub" x="42" y="266">active-passive pairs</text>
+
+          <path class="wire" d="M175 296V346" marker-end="url(#arr)"/>
+          <text class="sub" x="188" y="326">DR pipelines</text>
+
+          <rect class="region" x="10" y="350" width="330" height="96" rx="12"/>
+          <text class="lbl strong" x="26" y="380">Secondary region</text>
+          <rect class="tag" x="184" y="364" width="70" height="22" rx="11"/>
+          <text class="tag-text" x="219" y="379" text-anchor="middle">passive</text>
+          <text class="sub" x="26" y="422">same workloads, on standby</text>
+
+          <rect class="box" x="10" y="466" width="330" height="64" rx="8"/>
+          <text class="lbl" x="26" y="493">MongoDB Atlas</text>
+          <text class="sub" x="26" y="514">continuous backup · PITR</text>
+
+          <circle class="dot-a" cx="16" cy="560" r="5"/>
+          <text class="lbl" x="30" y="565">Failover drilled every quarter</text>
+          <path class="wire dash" d="M10 590H34"/>
+          <text class="sub" x="44" y="594">automated failover path</text>
         </svg>
       </div>
       <figcaption><span>Fig. 1</span> The multi-region active-passive pattern I run, generalised. No internal names, services or regions.</figcaption>
@@ -190,7 +231,7 @@
           <div class="fig-scroll">
             <svg class="diagram sm" viewBox="0 0 700 250" role="img" aria-labelledby="ci-t ci-d">
               <title id="ci-t">CI/CD platform migrations</title>
-              <desc id="ci-d">CI/CD moved from TeamCity to Azure DevOps in a zero-downtime migration, then from Azure DevOps to GitHub Enterprise, where the pipelines became GitHub Actions workflows. On every platform the pipelines build .NET, Node.js and Java services and ship them with Helm charts to Kubernetes on AKS.</desc>
+              <desc id="ci-d">CI/CD moved from TeamCity to Azure DevOps in a zero-downtime migration, then from Azure DevOps to GitHub Enterprise, where the pipelines became GitHub Actions workflows. The pipelines build .NET, Node.js and Java services and ship them with Helm charts to Kubernetes on AKS.</desc>
               <rect class="box" x="6" y="48" width="200" height="68" rx="8"/>
               <text class="lbl" x="20" y="78">TeamCity</text>
               <text class="sub" x="20" y="100">where it started</text>
@@ -206,7 +247,7 @@
               <rect class="box-a" x="494" y="48" width="200" height="68" rx="8"/>
               <text class="lbl strong" x="508" y="78">GitHub Enterprise</text>
               <text class="sub" x="508" y="100">GitHub Actions</text>
-              <text class="sub" x="6" y="152">what the pipelines ship, on every platform</text>
+              <text class="sub" x="6" y="152">what the pipelines build and ship</text>
               <path class="wire faint" d="M6 164H694"/>
               <rect class="box" x="6" y="180" width="200" height="56" rx="8"/>
               <text class="lbl" x="20" y="213" style="font-size:14px">.NET · Node.js · Java</text>

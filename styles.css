@@ -104,6 +104,7 @@ html:not(.js) .theme { display: none; }
 .hero-fig { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 32px 40px 28px; background: var(--surface); }
 .fig-scroll { overflow-x: auto; scrollbar-width: thin; }
 .diagram { display: block; width: 100%; height: auto; font: 500 14px var(--mono); }
+.diagram-v { display: none; }
 figcaption { margin-top: 14px; font: 12.5px/1.5 var(--mono); color: var(--muted); }
 figcaption span { color: var(--accent); margin-right: 8px; }
 
@@ -237,6 +238,8 @@ section { border-top: 1px solid var(--line); }
   .facts > div { grid-template-columns: 92px minmax(0, 1fr); padding: 12px 20px; }
   .hero-fig, .tile, .tile.wide { padding-left: 20px; padding-right: 20px; }
   .diagram { min-width: 640px; }
+  .hero-fig .diagram-h { display: none; }
+  .hero-fig .diagram-v { display: block; min-width: 0; max-width: 420px; }
   .tile .fig .diagram { min-width: 460px; }
   .minis { grid-template-columns: minmax(0, 1fr); }
   .mini { border-right: 0; border-bottom: 1px solid var(--line); padding: 22px 20px; }
