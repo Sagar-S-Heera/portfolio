@@ -8,8 +8,8 @@
   --text: #c5ccd7;
   --strong: #f1f3f7;
   --muted: #828a99;
-  --accent: #ff7a45;
-  --accent-soft: rgba(255, 122, 69, .12);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, .13);
   --display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -25,8 +25,8 @@
   --text: #3b4049;
   --strong: #111317;
   --muted: #676c76;
-  --accent: #c2410c;
-  --accent-soft: rgba(194, 65, 12, .09);
+  --accent: #22518a;
+  --accent-soft: rgba(34, 81, 138, .09);
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
@@ -39,8 +39,8 @@
     --text: #3b4049;
     --strong: #111317;
     --muted: #676c76;
-    --accent: #c2410c;
-    --accent-soft: rgba(194, 65, 12, .09);
+    --accent: #22518a;
+    --accent-soft: rgba(34, 81, 138, .09);
     color-scheme: light;
   }
 }
