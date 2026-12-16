@@ -268,6 +268,90 @@
 
       <article class="tile wide">
         <div class="tile-text">
+          <p class="kicker">Event-driven integration</p>
+          <h3>An event platform that fails over with the region</h3>
+          <p>Tenant systems exchange events with the platform through Azure Event Hubs. Stream Analytics routes them into Service Bus topics, and processors on AKS and Azure Functions write the results to Azure SQL. Every DR drill fails this stack over too: Event Hubs through geo-DR, SQL through a failover group, and the Stream Analytics jobs restarted in the secondary region.</p>
+          <p class="chips"><span>Event Hubs</span><span>Stream Analytics</span><span>Service Bus</span><span>Azure Functions</span><span>Key Vault</span></p>
+        </div>
+        <figure class="fig has-v">
+          <div class="fig-scroll">
+            <svg class="diagram sm diagram-h" viewBox="0 0 520 364" role="img" aria-labelledby="ev-t ev-d">
+              <title id="ev-t">Event-driven integration pattern</title>
+              <desc id="ev-d">Tenant systems push events, or have them pulled by connectors, into Azure Event Hubs, which offers a Kafka-compatible interface. Stream Analytics routes each event into Service Bus topics, with one subscription per environment. Processors on AKS and Azure Functions consume them and write staging and application data to Azure SQL. Keys are kept in Key Vault, and non-production and production use separate namespaces.</desc>
+              <text class="sub" x="260" y="22" text-anchor="middle">push or pull</text>
+              <rect class="box stage" style="--i:0" x="8" y="34" width="236" height="70" rx="8"/>
+              <text class="lbl" x="24" y="64">Tenant systems</text>
+              <text class="sub" x="24" y="86">events in and out</text>
+              <path class="wire-a draw" pathLength="1" d="M244 69H272"/>
+              <path class="pulse on" d="M246 69H266"/>
+              <rect class="box-a stage" style="--i:1" x="276" y="34" width="236" height="70" rx="8"/>
+              <text class="lbl strong" x="292" y="64">Event Hubs</text>
+              <text class="sub" x="292" y="86">Kafka-compatible</text>
+              <path class="wire" d="M394 104V136" marker-end="url(#arr)"/>
+              <path class="pulse on" d="M394 106V128"/>
+              <rect class="box stage" style="--i:2" x="276" y="140" width="236" height="70" rx="8"/>
+              <text class="lbl" x="292" y="170">Stream Analytics</text>
+              <text class="sub" x="292" y="192">routes each event</text>
+              <path class="wire" d="M276 175H248" marker-end="url(#arr)"/>
+              <path class="pulse on" d="M274 175H256"/>
+              <rect class="box stage" style="--i:3" x="8" y="140" width="236" height="70" rx="8"/>
+              <text class="lbl" x="24" y="170">Service Bus topics</text>
+              <text class="sub" x="24" y="192">a subscription per env</text>
+              <path class="wire" d="M126 210V242" marker-end="url(#arr)"/>
+              <path class="pulse on" d="M126 212V234"/>
+              <rect class="box stage" style="--i:4" x="8" y="246" width="236" height="70" rx="8"/>
+              <text class="lbl" x="24" y="276">Processors</text>
+              <text class="sub" x="24" y="298">on AKS and Functions</text>
+              <path class="wire" d="M244 281H272" marker-end="url(#arr)"/>
+              <path class="pulse on" d="M246 281H264"/>
+              <rect class="box stage" style="--i:5" x="276" y="246" width="236" height="70" rx="8"/>
+              <text class="lbl" x="292" y="276">Azure SQL</text>
+              <text class="sub" x="292" y="298">staging and app data</text>
+              <path class="wire faint" d="M8 332H512"/>
+              <text class="sub" x="8" y="354">keys in Key Vault · separate non-prod and prod namespaces</text>
+            </svg>
+            <svg class="diagram sm diagram-v" viewBox="0 0 320 574" role="img" aria-labelledby="evv-t ev-d">
+              <title id="evv-t">Event-driven integration pattern</title>
+              <rect class="box stage" style="--i:0" x="8" y="8" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="33">Tenant systems</text>
+              <text class="sub" x="24" y="53">events in and out</text>
+              <path class="wire-a draw" pathLength="1" d="M160 66V92"/>
+              <path class="pulse on" d="M160 68V86"/>
+              <text class="sub" x="174" y="84">push or pull</text>
+              <rect class="box-a stage" style="--i:1" x="8" y="96" width="304" height="58" rx="8"/>
+              <text class="lbl strong" x="24" y="121">Event Hubs</text>
+              <text class="sub" x="24" y="141">Kafka-compatible</text>
+              <path class="wire" d="M160 154V180" marker-end="url(#arr)"/>
+              <path class="pulse on" d="M160 156V172"/>
+              <rect class="box stage" style="--i:2" x="8" y="184" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="209">Stream Analytics</text>
+              <text class="sub" x="24" y="229">routes each event</text>
+              <path class="wire" d="M160 242V268" marker-end="url(#arr)"/>
+              <path class="pulse on" d="M160 244V260"/>
+              <rect class="box stage" style="--i:3" x="8" y="272" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="297">Service Bus topics</text>
+              <text class="sub" x="24" y="317">a subscription per env</text>
+              <path class="wire" d="M160 330V356" marker-end="url(#arr)"/>
+              <path class="pulse on" d="M160 332V348"/>
+              <rect class="box stage" style="--i:4" x="8" y="360" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="385">Processors</text>
+              <text class="sub" x="24" y="405">on AKS and Functions</text>
+              <path class="wire" d="M160 418V444" marker-end="url(#arr)"/>
+              <path class="pulse on" d="M160 420V436"/>
+              <rect class="box stage" style="--i:5" x="8" y="448" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="473">Azure SQL</text>
+              <text class="sub" x="24" y="493">staging and app data</text>
+              <path class="wire faint" d="M8 522H312"/>
+              <text class="sub" x="8" y="544">keys in Key Vault</text>
+              <text class="sub" x="8" y="564">separate non-prod and prod namespaces</text>
+            </svg>
+          </div>
+          <figcaption><span>Fig. 2</span> The event-ingestion pattern I run and fail over in DR drills, generalised.</figcaption>
+        </figure>
+      </article>
+
+      <article class="tile wide">
+        <div class="tile-text">
           <p class="kicker">CI/CD</p>
           <h3>Two CI/CD platform migrations</h3>
           <p>I led the zero-downtime move from TeamCity to Azure DevOps, and designed the delivery pipelines for .NET, Node.js and Java services with Helm charts. Then I moved CI/CD from Azure DevOps to GitHub Enterprise, taking the pipelines to GitHub Actions workflows.</p>
@@ -305,80 +389,6 @@
               <text class="lbl" x="508" y="213">Kubernetes (AKS)</text>
             </svg>
           </div>
-        </figure>
-      </article>
-
-      <article class="tile wide">
-        <div class="tile-text">
-          <p class="kicker">Event-driven integration</p>
-          <h3>An event platform that fails over with the region</h3>
-          <p>Tenant systems exchange events with the platform through Azure Event Hubs. Stream Analytics routes them into Service Bus topics, and processors on AKS and Azure Functions write the results to Azure SQL. Every DR drill fails this stack over too: Event Hubs through geo-DR, SQL through a failover group, and the Stream Analytics jobs restarted in the secondary region.</p>
-          <p class="chips"><span>Event Hubs</span><span>Stream Analytics</span><span>Service Bus</span><span>Azure Functions</span><span>Key Vault</span></p>
-        </div>
-        <figure class="fig has-v">
-          <div class="fig-scroll">
-            <svg class="diagram sm diagram-h" viewBox="0 0 520 364" role="img" aria-labelledby="ev-t ev-d">
-              <title id="ev-t">Event-driven integration pattern</title>
-              <desc id="ev-d">Tenant systems push events, or have them pulled by connectors, into Azure Event Hubs, which offers a Kafka-compatible interface. Stream Analytics routes each event into Service Bus topics, with one subscription per environment. Processors on AKS and Azure Functions consume them and write staging and application data to Azure SQL. Keys are kept in Key Vault, and non-production and production use separate namespaces.</desc>
-              <text class="sub" x="260" y="22" text-anchor="middle">push or pull</text>
-              <rect class="box" x="8" y="34" width="236" height="70" rx="8"/>
-              <text class="lbl" x="24" y="64">Tenant systems</text>
-              <text class="sub" x="24" y="86">events in and out</text>
-              <path class="wire-a draw" pathLength="1" d="M244 69H272"/>
-              <rect class="box-a" x="276" y="34" width="236" height="70" rx="8"/>
-              <text class="lbl strong" x="292" y="64">Event Hubs</text>
-              <text class="sub" x="292" y="86">Kafka-compatible</text>
-              <path class="wire" d="M394 104V136" marker-end="url(#arr)"/>
-              <rect class="box" x="276" y="140" width="236" height="70" rx="8"/>
-              <text class="lbl" x="292" y="170">Stream Analytics</text>
-              <text class="sub" x="292" y="192">routes each event</text>
-              <path class="wire" d="M276 175H248" marker-end="url(#arr)"/>
-              <rect class="box" x="8" y="140" width="236" height="70" rx="8"/>
-              <text class="lbl" x="24" y="170">Service Bus topics</text>
-              <text class="sub" x="24" y="192">a subscription per env</text>
-              <path class="wire" d="M126 210V242" marker-end="url(#arr)"/>
-              <rect class="box" x="8" y="246" width="236" height="70" rx="8"/>
-              <text class="lbl" x="24" y="276">Processors</text>
-              <text class="sub" x="24" y="298">on AKS and Functions</text>
-              <path class="wire" d="M244 281H272" marker-end="url(#arr)"/>
-              <rect class="box" x="276" y="246" width="236" height="70" rx="8"/>
-              <text class="lbl" x="292" y="276">Azure SQL</text>
-              <text class="sub" x="292" y="298">staging and app data</text>
-              <path class="wire faint" d="M8 332H512"/>
-              <text class="sub" x="8" y="354">keys in Key Vault · separate non-prod and prod namespaces</text>
-            </svg>
-            <svg class="diagram sm diagram-v" viewBox="0 0 320 574" role="img" aria-labelledby="evv-t ev-d">
-              <title id="evv-t">Event-driven integration pattern</title>
-              <rect class="box" x="8" y="8" width="304" height="58" rx="8"/>
-              <text class="lbl" x="24" y="33">Tenant systems</text>
-              <text class="sub" x="24" y="53">events in and out</text>
-              <path class="wire-a draw" pathLength="1" d="M160 66V92"/>
-              <text class="sub" x="174" y="84">push or pull</text>
-              <rect class="box-a" x="8" y="96" width="304" height="58" rx="8"/>
-              <text class="lbl strong" x="24" y="121">Event Hubs</text>
-              <text class="sub" x="24" y="141">Kafka-compatible</text>
-              <path class="wire" d="M160 154V180" marker-end="url(#arr)"/>
-              <rect class="box" x="8" y="184" width="304" height="58" rx="8"/>
-              <text class="lbl" x="24" y="209">Stream Analytics</text>
-              <text class="sub" x="24" y="229">routes each event</text>
-              <path class="wire" d="M160 242V268" marker-end="url(#arr)"/>
-              <rect class="box" x="8" y="272" width="304" height="58" rx="8"/>
-              <text class="lbl" x="24" y="297">Service Bus topics</text>
-              <text class="sub" x="24" y="317">a subscription per env</text>
-              <path class="wire" d="M160 330V356" marker-end="url(#arr)"/>
-              <rect class="box" x="8" y="360" width="304" height="58" rx="8"/>
-              <text class="lbl" x="24" y="385">Processors</text>
-              <text class="sub" x="24" y="405">on AKS and Functions</text>
-              <path class="wire" d="M160 418V444" marker-end="url(#arr)"/>
-              <rect class="box" x="8" y="448" width="304" height="58" rx="8"/>
-              <text class="lbl" x="24" y="473">Azure SQL</text>
-              <text class="sub" x="24" y="493">staging and app data</text>
-              <path class="wire faint" d="M8 522H312"/>
-              <text class="sub" x="8" y="544">keys in Key Vault</text>
-              <text class="sub" x="8" y="564">separate non-prod and prod namespaces</text>
-            </svg>
-          </div>
-          <figcaption><span>Fig. 2</span> The event-ingestion pattern I run and fail over in DR drills, generalised.</figcaption>
         </figure>
       </article>
     </div>

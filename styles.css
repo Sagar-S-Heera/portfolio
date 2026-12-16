@@ -181,6 +181,20 @@ html:not(.js) .dr-ctl { display: none; }
   .diagram .pulse { display: none; }
 }
 @keyframes flow { to { stroke-dashoffset: -16.1; } }
+/* Fig. 2: an event lights each stage in turn while dots flow along the links */
+.diagram .wire-a + .pulse { stroke: var(--bg); stroke-width: 2.6; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .in-view .stage { animation: stage 6s ease-in-out infinite; animation-delay: calc(var(--i) * 1s); }
+  .js .in-view .box-a.stage { animation-name: stage-a; }
+}
+@keyframes stage {
+  0%, 26%, 100% { stroke: var(--line-strong); fill: var(--bg); stroke-width: 1.2px; }
+  8%, 14% { stroke: var(--accent); fill: var(--accent-soft); stroke-width: 2px; }
+}
+@keyframes stage-a {
+  0%, 26%, 100% { stroke-width: 1.4px; }
+  8%, 14% { stroke-width: 3.2px; }
+}
 
 /* the accent path draws once when scrolled into view (motion-safe, JS only) */
 .diagram .draw { marker-end: url(#arr-a); }
