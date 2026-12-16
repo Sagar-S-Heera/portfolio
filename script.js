@@ -110,6 +110,52 @@
     if (soundOn) play(el.id === 'theme' ? 'toggle' : 'tap');
   });
 
+  // Fig. 1: simulated failover. Clicking a region (or a button) runs the DR pipeline,
+  // then moves traffic. Real drills take about 20 minutes; this takes under two seconds.
+  const fig = document.querySelector('.hero-fig');
+  if (fig) {
+    const btns = fig.querySelectorAll('.seg button');
+    const status = fig.querySelector('.dr-status');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let active = 'primary';
+    let busy = false;
+
+    const render = () => {
+      fig.querySelectorAll('.pill-t-p').forEach((t) => { t.textContent = active === 'primary' ? 'active' : 'passive'; });
+      fig.querySelectorAll('.pill-t-s').forEach((t) => { t.textContent = active === 'secondary' ? 'active' : 'passive'; });
+      fig.querySelectorAll('.s-note').forEach((t) => { t.textContent = active === 'secondary' ? t.dataset.on : t.dataset.off; });
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.region === active)));
+    };
+
+    const go = (target) => {
+      if (busy || target === active) return;
+      busy = true;
+      const out = target === 'secondary';
+      fig.dataset.dir = out ? 'fwd' : 'back';
+      fig.dataset.phase = 'switching';
+      status.textContent = out
+        ? 'Failing over: the DR pipeline moves data and workloads to the secondary region, then switches DNS…'
+        : 'Failing back: the pipeline moves everything to the primary region, then switches DNS back…';
+      setTimeout(() => {
+        active = target;
+        fig.dataset.active = target;
+        delete fig.dataset.phase;
+        render();
+        status.textContent = out
+          ? 'Failed over. Traffic now flows to the secondary region (about 20 minutes in the real drills). Click the primary region to fail back.'
+          : 'Failed back. Traffic flows to the primary region again.';
+        busy = false;
+      }, reduce.matches ? 0 : 1600);
+    };
+
+    btns.forEach((b) => b.addEventListener('click', () => go(b.dataset.region)));
+    fig.querySelectorAll('.hit').forEach((h) => h.addEventListener('click', () => {
+      if (busy || h.dataset.region === active) return;
+      if (soundOn) play('toggle');
+      go(h.dataset.region);
+    }));
+  }
+
   // Soft spotlight that follows the pointer on work tiles.
   document.querySelectorAll('.tile, .mini').forEach((el) => {
     el.addEventListener('pointermove', (e) => {

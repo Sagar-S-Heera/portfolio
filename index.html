@@ -73,53 +73,58 @@
       <div><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/sagar-s-heera" rel="noopener">LinkedIn</a> · <a href="https://github.com/Sagar-S-Heera" rel="noopener">GitHub</a></dd></div>
     </dl>
 
-    <figure class="fig hero-fig">
+    <figure class="fig hero-fig" data-active="primary">
       <div class="fig-scroll">
         <svg class="diagram diagram-h" viewBox="0 0 1040 480" role="img" aria-labelledby="dr-t dr-d">
           <title id="dr-t">Multi-region active-passive pattern</title>
-          <desc id="dr-d">Users reach Cloudflare, which handles DNS and the WAF and routes traffic to the active primary Azure region. The primary region runs AKS workloads and the data and messaging services: Azure SQL, Event Hubs, Storage and Stream Analytics. A DR release pipeline fails these over to a passive secondary region in about 20 minutes: SQL through a failover group, Event Hubs through geo-DR, and geo-redundant storage, then scales workloads up there and switches DNS. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter.</desc>
+          <desc id="dr-d">Users reach Cloudflare, which handles DNS and the WAF and routes traffic to the active primary Azure region. The primary region runs AKS workloads and the data and messaging services: Azure SQL, Event Hubs, Storage and Stream Analytics. A DR release pipeline fails these over to a passive secondary region in about 20 minutes: SQL through a failover group, Event Hubs through geo-DR, and geo-redundant storage, then scales workloads up there and switches DNS. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter. Buttons below the figure simulate a failover.</desc>
 
           <!-- users + edge -->
           <rect class="box" x="20" y="142" width="104" height="56" rx="8"/>
           <text class="lbl" x="72" y="175" text-anchor="middle">Users</text>
           <path class="wire" d="M124 170H156" marker-end="url(#arr)"/>
+          <path class="pulse on" d="M126 170H146"/>
           <rect class="box" x="160" y="142" width="150" height="56" rx="8"/>
           <text class="lbl" x="235" y="167" text-anchor="middle">Cloudflare</text>
           <text class="sub" x="235" y="186" text-anchor="middle">DNS · WAF</text>
 
-          <!-- active path -->
-          <path class="wire-a" d="M310 160H370V110H426" marker-end="url(#arr-a)"/>
-          <!-- failover path -->
-          <path class="wire dash" d="M310 180H370V340H426" marker-end="url(#arr)"/>
+          <!-- traffic routes: the active one flows -->
+          <path class="route route-p" d="M310 160H370V110H426"/>
+          <path class="pulse pulse-p" d="M312 160H370V110H410"/>
+          <path class="route route-s" d="M310 180H370V340H426"/>
+          <path class="pulse pulse-s" d="M312 180H370V340H410"/>
           <text class="sub" x="380" y="248">DNS switch</text>
           <text class="sub" x="380" y="264">on failover</text>
 
           <!-- primary region -->
-          <rect class="region-a" x="430" y="20" width="590" height="180" rx="12"/>
+          <rect class="zone zone-p" x="430" y="20" width="590" height="180" rx="12"/>
           <text class="lbl strong" x="454" y="52">Primary region</text>
-          <rect class="tag-a" x="586" y="36" width="58" height="22" rx="11"/>
-          <text class="tag-text-a" x="615" y="51" text-anchor="middle">active</text>
-          <rect class="box" x="454" y="76" width="262" height="100" rx="8"/>
-          <text class="lbl" x="476" y="108">AKS workloads</text>
-          <text class="sub" x="476" y="132">.NET · Node.js · Java</text>
-          <text class="sub" x="476" y="152">cron jobs · Keycloak</text>
-          <rect class="box" x="736" y="76" width="262" height="100" rx="8"/>
-          <text class="lbl" x="758" y="108">Data and messaging</text>
-          <text class="sub" x="758" y="132">Azure SQL · Event Hubs</text>
-          <text class="sub" x="758" y="152">Storage · Stream Analytics</text>
+          <rect class="pill pill-p" x="586" y="36" width="70" height="22" rx="11"/>
+          <text class="pill-t pill-t-p" x="621" y="51" text-anchor="middle">active</text>
+          <g class="body-p">
+            <rect class="box" x="454" y="76" width="262" height="100" rx="8"/>
+            <text class="lbl" x="476" y="108">AKS workloads</text>
+            <text class="sub" x="476" y="132">.NET · Node.js · Java</text>
+            <text class="sub" x="476" y="152">cron jobs · Keycloak</text>
+            <rect class="box" x="736" y="76" width="262" height="100" rx="8"/>
+            <text class="lbl" x="758" y="108">Data and messaging</text>
+            <text class="sub" x="758" y="132">Azure SQL · Event Hubs</text>
+            <text class="sub" x="758" y="152">Storage · Stream Analytics</text>
+          </g>
 
           <!-- DR release pipeline -->
-          <path class="wire" d="M725 200V276" marker-end="url(#arr)"/>
+          <path class="wire pipe" d="M725 200V276" marker-end="url(#arr)"/>
+          <path class="pulse pulse-pipe" d="M725 203V262"/>
           <text class="sub" x="737" y="236">DR release pipeline</text>
           <text class="sub" x="737" y="254">about 20 min</text>
 
           <!-- secondary region -->
-          <rect class="region" x="430" y="280" width="590" height="120" rx="12"/>
+          <rect class="zone zone-s" x="430" y="280" width="590" height="120" rx="12"/>
           <text class="lbl strong" x="454" y="312">Secondary region</text>
-          <rect class="tag" x="608" y="296" width="70" height="22" rx="11"/>
-          <text class="tag-text" x="643" y="311" text-anchor="middle">passive</text>
+          <rect class="pill pill-s" x="608" y="296" width="70" height="22" rx="11"/>
+          <text class="pill-t pill-t-s" x="643" y="311" text-anchor="middle">passive</text>
           <text class="sub" x="454" y="350">SQL failover group · Event Hubs geo-DR · geo-redundant storage</text>
-          <text class="sub" x="454" y="374">workloads scaled to zero until failover</text>
+          <text class="sub s-note" x="454" y="374" data-on="workloads scaled up · serving traffic" data-off="workloads scaled to zero until failover">workloads scaled to zero until failover</text>
 
           <!-- atlas -->
           <rect class="box" x="430" y="420" width="590" height="44" rx="8"/>
@@ -130,43 +135,53 @@
           <circle class="dot-a" cx="28" cy="418" r="5"/>
           <text class="lbl" x="44" y="423">Failover drilled every quarter</text>
           <text class="sub" x="44" y="447">production drill: 1 h 25 min, RTO 2 h</text>
+
+          <!-- click targets (pointer only; the buttons below are the keyboard route) -->
+          <rect class="hit" data-region="primary" x="430" y="20" width="590" height="180" rx="12" aria-hidden="true"/>
+          <rect class="hit" data-region="secondary" x="430" y="280" width="590" height="120" rx="12" aria-hidden="true"/>
         </svg>
         <svg class="diagram diagram-v" viewBox="0 0 372 690" role="img" aria-labelledby="drv-t drv-d">
           <title id="drv-t">Multi-region active-passive pattern</title>
-          <desc id="drv-d">Users reach Cloudflare, which handles DNS and the WAF and routes traffic to the active primary Azure region. The primary region runs AKS workloads and the data and messaging services: Azure SQL, Event Hubs, Storage and Stream Analytics. A DR release pipeline fails these over to a passive secondary region in about 20 minutes: SQL through a failover group, Event Hubs through geo-DR, and geo-redundant storage, then scales workloads up there and switches DNS. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter.</desc>
+          <desc id="drv-d">Users reach Cloudflare, which handles DNS and the WAF and routes traffic to the active primary Azure region. The primary region runs AKS workloads and the data and messaging services: Azure SQL, Event Hubs, Storage and Stream Analytics. A DR release pipeline fails these over to a passive secondary region in about 20 minutes: SQL through a failover group, Event Hubs through geo-DR, and geo-redundant storage, then scales workloads up there and switches DNS. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter. Buttons below the figure simulate a failover.</desc>
           <rect class="box" x="10" y="10" width="120" height="50" rx="8"/>
           <text class="lbl" x="70" y="40" text-anchor="middle">Users</text>
           <path class="wire" d="M130 35H176" marker-end="url(#arr)"/>
+          <path class="pulse on" d="M132 35H164"/>
           <rect class="box" x="180" y="10" width="160" height="50" rx="8"/>
           <text class="lbl" x="260" y="32" text-anchor="middle">Cloudflare</text>
           <text class="sub" x="260" y="50" text-anchor="middle">DNS · WAF</text>
-          <path class="wire-a" d="M240 60V96" marker-end="url(#arr-a)"/>
-          <path class="wire dash" d="M340 35H358V430H344" marker-end="url(#arr)"/>
+          <path class="route route-p" d="M240 60V96"/>
+          <path class="pulse pulse-p" d="M240 62V82"/>
+          <path class="route route-s" d="M340 35H358V430H344"/>
+          <path class="pulse pulse-s" d="M342 35H358V424"/>
 
-          <rect class="region-a" x="10" y="100" width="330" height="222" rx="12"/>
+          <rect class="zone zone-p" x="10" y="100" width="330" height="222" rx="12"/>
           <text class="lbl strong" x="26" y="130">Primary region</text>
-          <rect class="tag-a" x="166" y="114" width="58" height="22" rx="11"/>
-          <text class="tag-text-a" x="195" y="129" text-anchor="middle">active</text>
-          <rect class="box" x="26" y="146" width="298" height="76" rx="8"/>
-          <text class="lbl" x="42" y="172">AKS workloads</text>
-          <text class="sub" x="42" y="192">.NET · Node.js · Java</text>
-          <text class="sub" x="42" y="210">cron jobs · Keycloak</text>
-          <rect class="box" x="26" y="232" width="298" height="76" rx="8"/>
-          <text class="lbl" x="42" y="258">Data and messaging</text>
-          <text class="sub" x="42" y="278">Azure SQL · Event Hubs</text>
-          <text class="sub" x="42" y="296">Storage · Stream Analytics</text>
+          <rect class="pill pill-p" x="166" y="114" width="70" height="22" rx="11"/>
+          <text class="pill-t pill-t-p" x="201" y="129" text-anchor="middle">active</text>
+          <g class="body-p">
+            <rect class="box" x="26" y="146" width="298" height="76" rx="8"/>
+            <text class="lbl" x="42" y="172">AKS workloads</text>
+            <text class="sub" x="42" y="192">.NET · Node.js · Java</text>
+            <text class="sub" x="42" y="210">cron jobs · Keycloak</text>
+            <rect class="box" x="26" y="232" width="298" height="76" rx="8"/>
+            <text class="lbl" x="42" y="258">Data and messaging</text>
+            <text class="sub" x="42" y="278">Azure SQL · Event Hubs</text>
+            <text class="sub" x="42" y="296">Storage · Stream Analytics</text>
+          </g>
 
-          <path class="wire" d="M175 322V372" marker-end="url(#arr)"/>
+          <path class="wire pipe" d="M175 322V372" marker-end="url(#arr)"/>
+          <path class="pulse pulse-pipe" d="M175 325V358"/>
           <text class="sub" x="188" y="344">DR release pipeline</text>
           <text class="sub" x="188" y="361">about 20 min</text>
 
-          <rect class="region" x="10" y="376" width="330" height="118" rx="12"/>
+          <rect class="zone zone-s" x="10" y="376" width="330" height="118" rx="12"/>
           <text class="lbl strong" x="26" y="406">Secondary region</text>
-          <rect class="tag" x="184" y="390" width="70" height="22" rx="11"/>
-          <text class="tag-text" x="219" y="405" text-anchor="middle">passive</text>
+          <rect class="pill pill-s" x="184" y="390" width="70" height="22" rx="11"/>
+          <text class="pill-t pill-t-s" x="219" y="405" text-anchor="middle">passive</text>
           <text class="sub" x="26" y="436">SQL failover group</text>
           <text class="sub" x="26" y="454">Event Hubs geo-DR · geo storage</text>
-          <text class="sub" x="26" y="476">workloads at zero until failover</text>
+          <text class="sub s-note" x="26" y="476" data-on="workloads scaled up · serving" data-off="workloads at zero until failover">workloads at zero until failover</text>
 
           <rect class="box" x="10" y="514" width="330" height="64" rx="8"/>
           <text class="lbl" x="26" y="541">MongoDB Atlas</text>
@@ -177,7 +192,18 @@
           <text class="sub" x="30" y="637">production drill: 1 h 25 min, RTO 2 h</text>
           <path class="wire dash" d="M10 670H34"/>
           <text class="sub" x="44" y="674">DNS switch on failover</text>
+
+          <rect class="hit" data-region="primary" x="10" y="100" width="330" height="222" rx="12" aria-hidden="true"/>
+          <rect class="hit" data-region="secondary" x="10" y="376" width="330" height="118" rx="12" aria-hidden="true"/>
         </svg>
+      </div>
+      <div class="dr-ctl" role="group" aria-label="Simulate a region failover">
+        <span class="dr-k">Serve traffic from</span>
+        <span class="seg">
+          <button type="button" data-region="primary" aria-pressed="true">Primary</button>
+          <button type="button" data-region="secondary" aria-pressed="false">Secondary</button>
+        </span>
+        <p class="dr-status" aria-live="polite">Traffic flows to the primary region. Click the secondary region to fail over.</p>
       </div>
       <figcaption><span>Fig. 1</span> The multi-region active-passive pattern I run and drill, generalised. No internal names, resources or regions.</figcaption>
     </figure>

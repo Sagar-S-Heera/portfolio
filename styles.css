@@ -138,6 +138,50 @@ figcaption span { color: var(--accent); margin-right: 8px; }
 .m-muted { fill: var(--muted); }
 .m-accent { fill: var(--accent); }
 
+/* Fig. 1: live traffic routes and a simulated failover */
+.diagram .route { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 5; marker-end: url(#arr); }
+.diagram .pulse { fill: none; stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: .1 16; opacity: 0; }
+.diagram .pulse.on { opacity: 1; }
+.diagram .zone { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 5 5; transition: fill .4s, stroke .4s; }
+.diagram .pill { fill: none; stroke: var(--line-strong); transition: fill .4s; }
+.diagram .pill-t { fill: var(--muted); font-size: 12px; }
+.diagram .body-p { transition: opacity .4s; }
+.hero-fig:not([data-active="secondary"]) .route-p, .hero-fig[data-active="secondary"] .route-s { stroke: var(--accent); stroke-opacity: .4; stroke-width: 2.2; stroke-dasharray: none; marker-end: url(#arr-a); }
+.hero-fig:not([data-active="secondary"]) .pulse-p, .hero-fig[data-active="secondary"] .pulse-s { opacity: 1; }
+.hero-fig:not([data-active="secondary"]) .zone-p, .hero-fig[data-active="secondary"] .zone-s { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: none; }
+.hero-fig:not([data-active="secondary"]) .pill-p, .hero-fig[data-active="secondary"] .pill-s { fill: var(--accent); stroke: none; }
+.hero-fig:not([data-active="secondary"]) .pill-t-p, .hero-fig[data-active="secondary"] .pill-t-s { fill: var(--bg); font-weight: 500; }
+.hero-fig[data-active="secondary"] .body-p { opacity: .4; }
+/* while the pipeline runs: no route serves traffic, the pipeline flows */
+.hero-fig[data-phase="switching"] .route { stroke: var(--muted); stroke-opacity: 1; stroke-width: 1.3; stroke-dasharray: 5 5; marker-end: url(#arr); }
+.hero-fig[data-phase="switching"] .pulse-p, .hero-fig[data-phase="switching"] .pulse-s { opacity: 0; }
+.hero-fig[data-phase="switching"] .pipe { stroke: var(--accent); marker-end: url(#arr-a); }
+.hero-fig[data-phase="switching"] .pulse-pipe { opacity: 1; }
+/* clicking a region */
+.hero-fig .diagram * { pointer-events: none; }
+.js .hero-fig .diagram .hit { fill: transparent; stroke: none; pointer-events: all; cursor: pointer; }
+html:not(.js) .hero-fig .hit { display: none; }
+.hero-fig:not([data-active="secondary"]) .hit[data-region="primary"], .hero-fig[data-active="secondary"] .hit[data-region="secondary"] { cursor: default; }
+.hero-fig:not([data-active="secondary"]):has(.hit[data-region="secondary"]:hover) .zone-s,
+.hero-fig[data-active="secondary"]:has(.hit[data-region="primary"]:hover) .zone-p { stroke: var(--accent); stroke-dasharray: none; }
+/* controls under the figure */
+.dr-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+.seg button { padding: 7px 12px; border: 0; background: transparent; color: var(--muted); font: 500 12.5px var(--mono); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line-strong); }
+.seg button:hover { color: var(--strong); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); cursor: default; }
+.dr-status { margin: 0; flex: 1 1 260px; }
+html:not(.js) .dr-ctl { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .diagram .pulse { animation: flow .35s linear infinite; }
+  .js .hero-fig[data-dir="back"] .pulse-pipe { animation-direction: reverse; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram .pulse { display: none; }
+}
+@keyframes flow { to { stroke-dashoffset: -16.1; } }
+
 /* the accent path draws once when scrolled into view (motion-safe, JS only) */
 .diagram .draw { marker-end: url(#arr-a); }
 @media (prefers-reduced-motion: no-preference) {
