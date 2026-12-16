@@ -28,6 +28,17 @@ jobs:
             echo "::error::Placeholder text found. Remove it before deploying."
             exit 1
           fi
+      # Pages tells browsers to cache files for 10 minutes. A new query string on each
+      # deploy makes them fetch the new stylesheet, script and résumé straight away.
+      - name: Version CSS, JS and résumé links
+        run: |
+          v="${GITHUB_SHA::7}"
+          sed -i \
+            -e "s|href=\"styles.css\"|href=\"styles.css?v=$v\"|" \
+            -e "s|src=\"script.js\"|src=\"script.js?v=$v\"|" \
+            -e "s|href=\"Sagar-S-Heera-Resume.pdf\"|href=\"Sagar-S-Heera-Resume.pdf?v=$v\"|g" \
+            index.html
+          grep -q "styles.css?v=$v" index.html && grep -q "script.js?v=$v" index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
