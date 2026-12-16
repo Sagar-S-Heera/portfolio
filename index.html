@@ -75,100 +75,111 @@
 
     <figure class="fig hero-fig">
       <div class="fig-scroll">
-        <svg class="diagram diagram-h" viewBox="0 0 1040 440" role="img" aria-labelledby="dr-t dr-d">
+        <svg class="diagram diagram-h" viewBox="0 0 1040 480" role="img" aria-labelledby="dr-t dr-d">
           <title id="dr-t">Multi-region active-passive pattern</title>
-          <desc id="dr-d">Users reach a traffic entry point that routes to the primary Azure region, which runs AKS workloads and IaaS and PaaS services. Disaster recovery pipelines keep a passive secondary region ready, and an automated failover path moves traffic there. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter.</desc>
+          <desc id="dr-d">Users reach Cloudflare, which handles DNS and the WAF and routes traffic to the active primary Azure region. The primary region runs AKS workloads and the data and messaging services: Azure SQL, Event Hubs, Storage and Stream Analytics. A DR release pipeline fails these over to a passive secondary region in about 20 minutes: SQL through a failover group, Event Hubs through geo-DR, and geo-redundant storage, then scales workloads up there and switches DNS. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter.</desc>
 
-          <!-- users + entry -->
+          <!-- users + edge -->
           <rect class="box" x="20" y="142" width="104" height="56" rx="8"/>
           <text class="lbl" x="72" y="175" text-anchor="middle">Users</text>
           <path class="wire" d="M124 170H156" marker-end="url(#arr)"/>
           <rect class="box" x="160" y="142" width="150" height="56" rx="8"/>
-          <text class="lbl" x="235" y="168" text-anchor="middle">Traffic entry</text>
-          <text class="sub" x="235" y="186" text-anchor="middle">global routing</text>
+          <text class="lbl" x="235" y="167" text-anchor="middle">Cloudflare</text>
+          <text class="sub" x="235" y="186" text-anchor="middle">DNS · WAF</text>
 
           <!-- active path -->
-          <path class="wire-a" d="M310 160H370V100H426" marker-end="url(#arr-a)"/>
+          <path class="wire-a" d="M310 160H370V110H426" marker-end="url(#arr-a)"/>
           <!-- failover path -->
-          <path class="wire dash" d="M310 180H370V300H426" marker-end="url(#arr)"/>
-          <text class="sub" x="380" y="250">automated</text>
-          <text class="sub" x="380" y="266">failover</text>
+          <path class="wire dash" d="M310 180H370V340H426" marker-end="url(#arr)"/>
+          <text class="sub" x="380" y="248">DNS switch</text>
+          <text class="sub" x="380" y="264">on failover</text>
 
           <!-- primary region -->
-          <rect class="region-a" x="430" y="20" width="590" height="160" rx="12"/>
+          <rect class="region-a" x="430" y="20" width="590" height="180" rx="12"/>
           <text class="lbl strong" x="454" y="52">Primary region</text>
           <rect class="tag-a" x="586" y="36" width="58" height="22" rx="11"/>
           <text class="tag-text-a" x="615" y="51" text-anchor="middle">active</text>
-          <rect class="box" x="454" y="76" width="262" height="80" rx="8"/>
-          <text class="lbl" x="476" y="110">AKS workloads</text>
+          <rect class="box" x="454" y="76" width="262" height="100" rx="8"/>
+          <text class="lbl" x="476" y="108">AKS workloads</text>
           <text class="sub" x="476" y="132">.NET · Node.js · Java</text>
-          <rect class="box" x="736" y="76" width="262" height="80" rx="8"/>
-          <text class="lbl" x="758" y="110">IaaS + PaaS services</text>
-          <text class="sub" x="758" y="132">active-passive pairs</text>
+          <text class="sub" x="476" y="152">cron jobs · Keycloak</text>
+          <rect class="box" x="736" y="76" width="262" height="100" rx="8"/>
+          <text class="lbl" x="758" y="108">Data and messaging</text>
+          <text class="sub" x="758" y="132">Azure SQL · Event Hubs</text>
+          <text class="sub" x="758" y="152">Storage · Stream Analytics</text>
 
-          <!-- DR pipelines -->
-          <path class="wire" d="M725 180V256" marker-end="url(#arr)"/>
-          <text class="sub" x="737" y="224">DR pipelines</text>
+          <!-- DR release pipeline -->
+          <path class="wire" d="M725 200V276" marker-end="url(#arr)"/>
+          <text class="sub" x="737" y="236">DR release pipeline</text>
+          <text class="sub" x="737" y="254">about 20 min</text>
 
           <!-- secondary region -->
-          <rect class="region" x="430" y="260" width="590" height="100" rx="12"/>
-          <text class="lbl strong" x="454" y="292">Secondary region</text>
-          <rect class="tag" x="608" y="276" width="70" height="22" rx="11"/>
-          <text class="tag-text" x="643" y="291" text-anchor="middle">passive</text>
-          <text class="sub" x="454" y="334">same workloads and services, on standby</text>
+          <rect class="region" x="430" y="280" width="590" height="120" rx="12"/>
+          <text class="lbl strong" x="454" y="312">Secondary region</text>
+          <rect class="tag" x="608" y="296" width="70" height="22" rx="11"/>
+          <text class="tag-text" x="643" y="311" text-anchor="middle">passive</text>
+          <text class="sub" x="454" y="350">SQL failover group · Event Hubs geo-DR · geo-redundant storage</text>
+          <text class="sub" x="454" y="374">workloads scaled to zero until failover</text>
 
           <!-- atlas -->
-          <rect class="box" x="430" y="380" width="590" height="44" rx="8"/>
-          <text class="lbl" x="454" y="407">MongoDB Atlas</text>
-          <text class="sub" x="590" y="407">continuous backup · point-in-time recovery</text>
+          <rect class="box" x="430" y="420" width="590" height="44" rx="8"/>
+          <text class="lbl" x="454" y="447">MongoDB Atlas</text>
+          <text class="sub" x="590" y="447">continuous backup · point-in-time recovery</text>
 
           <!-- drill note -->
-          <circle class="dot-a" cx="28" cy="398" r="5"/>
-          <text class="lbl" x="44" y="403">Failover drilled every quarter</text>
+          <circle class="dot-a" cx="28" cy="418" r="5"/>
+          <text class="lbl" x="44" y="423">Failover drilled every quarter</text>
+          <text class="sub" x="44" y="447">production drill: 1 h 25 min, RTO 2 h</text>
         </svg>
-        <svg class="diagram diagram-v" viewBox="0 0 372 604" role="img" aria-labelledby="drv-t drv-d">
+        <svg class="diagram diagram-v" viewBox="0 0 372 690" role="img" aria-labelledby="drv-t drv-d">
           <title id="drv-t">Multi-region active-passive pattern</title>
-          <desc id="drv-d">Users reach a traffic entry point that routes to the primary Azure region, which runs AKS workloads and IaaS and PaaS services. Disaster recovery pipelines keep a passive secondary region ready, and an automated failover path moves traffic there. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter.</desc>
+          <desc id="drv-d">Users reach Cloudflare, which handles DNS and the WAF and routes traffic to the active primary Azure region. The primary region runs AKS workloads and the data and messaging services: Azure SQL, Event Hubs, Storage and Stream Analytics. A DR release pipeline fails these over to a passive secondary region in about 20 minutes: SQL through a failover group, Event Hubs through geo-DR, and geo-redundant storage, then scales workloads up there and switches DNS. MongoDB Atlas runs with continuous backup and point-in-time recovery. Failover is drilled every quarter.</desc>
           <rect class="box" x="10" y="10" width="120" height="50" rx="8"/>
           <text class="lbl" x="70" y="40" text-anchor="middle">Users</text>
           <path class="wire" d="M130 35H176" marker-end="url(#arr)"/>
           <rect class="box" x="180" y="10" width="160" height="50" rx="8"/>
-          <text class="lbl" x="260" y="32" text-anchor="middle">Traffic entry</text>
-          <text class="sub" x="260" y="50" text-anchor="middle">global routing</text>
+          <text class="lbl" x="260" y="32" text-anchor="middle">Cloudflare</text>
+          <text class="sub" x="260" y="50" text-anchor="middle">DNS · WAF</text>
           <path class="wire-a" d="M240 60V96" marker-end="url(#arr-a)"/>
-          <path class="wire dash" d="M340 35H358V398H344" marker-end="url(#arr)"/>
+          <path class="wire dash" d="M340 35H358V430H344" marker-end="url(#arr)"/>
 
-          <rect class="region-a" x="10" y="100" width="330" height="196" rx="12"/>
+          <rect class="region-a" x="10" y="100" width="330" height="222" rx="12"/>
           <text class="lbl strong" x="26" y="130">Primary region</text>
           <rect class="tag-a" x="166" y="114" width="58" height="22" rx="11"/>
           <text class="tag-text-a" x="195" y="129" text-anchor="middle">active</text>
-          <rect class="box" x="26" y="146" width="298" height="62" rx="8"/>
-          <text class="lbl" x="42" y="173">AKS workloads</text>
-          <text class="sub" x="42" y="194">.NET · Node.js · Java</text>
-          <rect class="box" x="26" y="218" width="298" height="62" rx="8"/>
-          <text class="lbl" x="42" y="245">IaaS + PaaS services</text>
-          <text class="sub" x="42" y="266">active-passive pairs</text>
+          <rect class="box" x="26" y="146" width="298" height="76" rx="8"/>
+          <text class="lbl" x="42" y="172">AKS workloads</text>
+          <text class="sub" x="42" y="192">.NET · Node.js · Java</text>
+          <text class="sub" x="42" y="210">cron jobs · Keycloak</text>
+          <rect class="box" x="26" y="232" width="298" height="76" rx="8"/>
+          <text class="lbl" x="42" y="258">Data and messaging</text>
+          <text class="sub" x="42" y="278">Azure SQL · Event Hubs</text>
+          <text class="sub" x="42" y="296">Storage · Stream Analytics</text>
 
-          <path class="wire" d="M175 296V346" marker-end="url(#arr)"/>
-          <text class="sub" x="188" y="326">DR pipelines</text>
+          <path class="wire" d="M175 322V372" marker-end="url(#arr)"/>
+          <text class="sub" x="188" y="344">DR release pipeline</text>
+          <text class="sub" x="188" y="361">about 20 min</text>
 
-          <rect class="region" x="10" y="350" width="330" height="96" rx="12"/>
-          <text class="lbl strong" x="26" y="380">Secondary region</text>
-          <rect class="tag" x="184" y="364" width="70" height="22" rx="11"/>
-          <text class="tag-text" x="219" y="379" text-anchor="middle">passive</text>
-          <text class="sub" x="26" y="422">same workloads, on standby</text>
+          <rect class="region" x="10" y="376" width="330" height="118" rx="12"/>
+          <text class="lbl strong" x="26" y="406">Secondary region</text>
+          <rect class="tag" x="184" y="390" width="70" height="22" rx="11"/>
+          <text class="tag-text" x="219" y="405" text-anchor="middle">passive</text>
+          <text class="sub" x="26" y="436">SQL failover group</text>
+          <text class="sub" x="26" y="454">Event Hubs geo-DR · geo storage</text>
+          <text class="sub" x="26" y="476">workloads at zero until failover</text>
 
-          <rect class="box" x="10" y="466" width="330" height="64" rx="8"/>
-          <text class="lbl" x="26" y="493">MongoDB Atlas</text>
-          <text class="sub" x="26" y="514">continuous backup · PITR</text>
+          <rect class="box" x="10" y="514" width="330" height="64" rx="8"/>
+          <text class="lbl" x="26" y="541">MongoDB Atlas</text>
+          <text class="sub" x="26" y="562">continuous backup · PITR</text>
 
-          <circle class="dot-a" cx="16" cy="560" r="5"/>
-          <text class="lbl" x="30" y="565">Failover drilled every quarter</text>
-          <path class="wire dash" d="M10 590H34"/>
-          <text class="sub" x="44" y="594">automated failover path</text>
+          <circle class="dot-a" cx="16" cy="610" r="5"/>
+          <text class="lbl" x="30" y="615">Failover drilled every quarter</text>
+          <text class="sub" x="30" y="637">production drill: 1 h 25 min, RTO 2 h</text>
+          <path class="wire dash" d="M10 670H34"/>
+          <text class="sub" x="44" y="674">DNS switch on failover</text>
         </svg>
       </div>
-      <figcaption><span>Fig. 1</span> The multi-region active-passive pattern I run, generalised. No internal names, services or regions.</figcaption>
+      <figcaption><span>Fig. 1</span> The multi-region active-passive pattern I run and drill, generalised. No internal names, resources or regions.</figcaption>
     </figure>
   </section>
 
@@ -176,7 +187,7 @@
   <section id="work" aria-labelledby="work-h">
     <div class="sec-head">
       <h2 id="work-h">Selected work</h2>
-      <p>The three pieces of work I'd most like to talk through.</p>
+      <p>The four pieces of work I'd most like to talk through.</p>
     </div>
 
     <div class="tiles">
@@ -184,13 +195,17 @@
         <p class="kicker">Reliability</p>
         <h3>Region failover, rehearsed every quarter</h3>
         <p>I architected the end-to-end disaster recovery pipelines and the active-passive configurations for IaaS and PaaS services across Azure regions, and I lead the quarterly multi-region failover drills. The pattern is in Fig. 1.</p>
+        <dl class="stats">
+          <div><dt>4</dt><dd>quarterly DR drills in a row, Q4 2025 – Q3 2026, one of them on production</dd></div>
+          <div><dt>~20 min</dt><dd>for the release pipeline to switch database, messaging, storage, workloads and DNS; it replaced a manual runbook</dd></div>
+          <div><dt>1 h 25 min</dt><dd>to fully validated service on the production drill, inside a 2-hour RTO, with a 30-minute RPO</dd></div>
+        </dl>
         <ul class="points">
-          <li>Disaster recovery and business-continuity workflows fully automated, reaching near-zero RTO across Azure regions.</li>
           <li>99.9%+ uptime on the high-availability services.</li>
           <li>MongoDB Atlas on continuous backup with point-in-time recovery.</li>
           <li>Led critical production recoveries and brought mean time to recovery down.</li>
         </ul>
-        <p class="chips"><span>Azure</span><span>AKS</span><span>MongoDB Atlas</span><span>Active-passive</span></p>
+        <p class="chips"><span>Azure SQL</span><span>Event Hubs</span><span>AKS</span><span>Cloudflare DNS</span><span>MongoDB Atlas</span></p>
       </article>
 
       <article class="tile">
@@ -266,6 +281,80 @@
           </div>
         </figure>
       </article>
+
+      <article class="tile wide">
+        <div class="tile-text">
+          <p class="kicker">Event-driven integration</p>
+          <h3>An event platform that fails over with the region</h3>
+          <p>Tenant systems exchange events with the platform through Azure Event Hubs. Stream Analytics routes them into Service Bus topics, and processors on AKS and Azure Functions write the results to Azure SQL. Every DR drill fails this stack over too: Event Hubs through geo-DR, SQL through a failover group, and the Stream Analytics jobs restarted in the secondary region.</p>
+          <p class="chips"><span>Event Hubs</span><span>Stream Analytics</span><span>Service Bus</span><span>Azure Functions</span><span>Key Vault</span></p>
+        </div>
+        <figure class="fig has-v">
+          <div class="fig-scroll">
+            <svg class="diagram sm diagram-h" viewBox="0 0 520 364" role="img" aria-labelledby="ev-t ev-d">
+              <title id="ev-t">Event-driven integration pattern</title>
+              <desc id="ev-d">Tenant systems push events, or have them pulled by connectors, into Azure Event Hubs, which offers a Kafka-compatible interface. Stream Analytics routes each event into Service Bus topics, with one subscription per environment. Processors on AKS and Azure Functions consume them and write staging and application data to Azure SQL. Keys are kept in Key Vault, and non-production and production use separate namespaces.</desc>
+              <text class="sub" x="260" y="22" text-anchor="middle">push or pull</text>
+              <rect class="box" x="8" y="34" width="236" height="70" rx="8"/>
+              <text class="lbl" x="24" y="64">Tenant systems</text>
+              <text class="sub" x="24" y="86">events in and out</text>
+              <path class="wire-a draw" pathLength="1" d="M244 69H272"/>
+              <rect class="box-a" x="276" y="34" width="236" height="70" rx="8"/>
+              <text class="lbl strong" x="292" y="64">Event Hubs</text>
+              <text class="sub" x="292" y="86">Kafka-compatible</text>
+              <path class="wire" d="M394 104V136" marker-end="url(#arr)"/>
+              <rect class="box" x="276" y="140" width="236" height="70" rx="8"/>
+              <text class="lbl" x="292" y="170">Stream Analytics</text>
+              <text class="sub" x="292" y="192">routes each event</text>
+              <path class="wire" d="M276 175H248" marker-end="url(#arr)"/>
+              <rect class="box" x="8" y="140" width="236" height="70" rx="8"/>
+              <text class="lbl" x="24" y="170">Service Bus topics</text>
+              <text class="sub" x="24" y="192">a subscription per env</text>
+              <path class="wire" d="M126 210V242" marker-end="url(#arr)"/>
+              <rect class="box" x="8" y="246" width="236" height="70" rx="8"/>
+              <text class="lbl" x="24" y="276">Processors</text>
+              <text class="sub" x="24" y="298">on AKS and Functions</text>
+              <path class="wire" d="M244 281H272" marker-end="url(#arr)"/>
+              <rect class="box" x="276" y="246" width="236" height="70" rx="8"/>
+              <text class="lbl" x="292" y="276">Azure SQL</text>
+              <text class="sub" x="292" y="298">staging and app data</text>
+              <path class="wire faint" d="M8 332H512"/>
+              <text class="sub" x="8" y="354">keys in Key Vault · separate non-prod and prod namespaces</text>
+            </svg>
+            <svg class="diagram sm diagram-v" viewBox="0 0 320 574" role="img" aria-labelledby="evv-t ev-d">
+              <title id="evv-t">Event-driven integration pattern</title>
+              <rect class="box" x="8" y="8" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="33">Tenant systems</text>
+              <text class="sub" x="24" y="53">events in and out</text>
+              <path class="wire-a draw" pathLength="1" d="M160 66V92"/>
+              <text class="sub" x="174" y="84">push or pull</text>
+              <rect class="box-a" x="8" y="96" width="304" height="58" rx="8"/>
+              <text class="lbl strong" x="24" y="121">Event Hubs</text>
+              <text class="sub" x="24" y="141">Kafka-compatible</text>
+              <path class="wire" d="M160 154V180" marker-end="url(#arr)"/>
+              <rect class="box" x="8" y="184" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="209">Stream Analytics</text>
+              <text class="sub" x="24" y="229">routes each event</text>
+              <path class="wire" d="M160 242V268" marker-end="url(#arr)"/>
+              <rect class="box" x="8" y="272" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="297">Service Bus topics</text>
+              <text class="sub" x="24" y="317">a subscription per env</text>
+              <path class="wire" d="M160 330V356" marker-end="url(#arr)"/>
+              <rect class="box" x="8" y="360" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="385">Processors</text>
+              <text class="sub" x="24" y="405">on AKS and Functions</text>
+              <path class="wire" d="M160 418V444" marker-end="url(#arr)"/>
+              <rect class="box" x="8" y="448" width="304" height="58" rx="8"/>
+              <text class="lbl" x="24" y="473">Azure SQL</text>
+              <text class="sub" x="24" y="493">staging and app data</text>
+              <path class="wire faint" d="M8 522H312"/>
+              <text class="sub" x="8" y="544">keys in Key Vault</text>
+              <text class="sub" x="8" y="564">separate non-prod and prod namespaces</text>
+            </svg>
+          </div>
+          <figcaption><span>Fig. 2</span> The event-ingestion pattern I run and fail over in DR drills, generalised.</figcaption>
+        </figure>
+      </article>
     </div>
 
     <div class="minis">
@@ -291,7 +380,7 @@
       </article>
       <article class="mini">
         <h3>Edge security on Cloudflare</h3>
-        <p>Hands-on with the Cloudflare WAF. Set up Logpush and built monitors on the pushed logs, and set up Cloudflare Tunnel.</p>
+        <p>Hands-on with the Cloudflare WAF. Set up Logpush and built monitors on the pushed logs, and set up Cloudflare Tunnel. Cloudflare DNS is also the switch in every DR failover.</p>
         <p class="chips"><span>Cloudflare WAF</span><span>Logpush</span><span>Tunnel</span></p>
       </article>
     </div>
@@ -355,7 +444,8 @@
           <tr><th scope="row">Provision</th><td>Terraform, Terraform Cloud, ARM templates</td><td>The framework for private AKS and SQL Servers</td></tr>
           <tr><th scope="row">Deliver</th><td>GitHub Enterprise, GitHub Actions, Azure DevOps, Helm, TeamCity</td><td>Two CI/CD platform migrations; pipelines for .NET, Node.js and Java</td></tr>
           <tr><th scope="row">Run</th><td>Azure (AKS, App Service, ACI), Docker, Rancher</td><td>Multi-region AKS; legacy apps containerised onto Rancher</td></tr>
-          <tr><th scope="row">Edge</th><td>Cloudflare WAF, Logpush, Cloudflare Tunnel</td><td>WAF rules, monitors built on Logpush logs, Tunnel setup</td></tr>
+          <tr><th scope="row">Edge</th><td>Cloudflare DNS, WAF, Logpush, Cloudflare Tunnel</td><td>The DNS switch in every DR failover; WAF rules, monitors built on Logpush logs, Tunnel setup</td></tr>
+          <tr><th scope="row">Stream</th><td>Event Hubs, Stream Analytics, Service Bus, Azure Functions</td><td>Event ingestion that fails over with the region</td></tr>
           <tr><th scope="row">Data</th><td>MongoDB Atlas, Azure SQL Server, MySQL, Blob Storage</td><td>Continuous backup and point-in-time recovery; private SQL Servers</td></tr>
           <tr><th scope="row">Identity and security</th><td>Azure AD, Keycloak, Key Vault, Azure Defender</td><td>Tenant IAM with OAuth 2.0 / OIDC, RBAC, SOC2 controls</td></tr>
           <tr><th scope="row">Observe</th><td>Datadog, Azure Monitor, Application Insights</td><td>Cluster, infrastructure and APM dashboards</td></tr>
